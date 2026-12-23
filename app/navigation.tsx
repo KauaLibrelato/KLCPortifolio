@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import LanguageSwitch from "./language-switch";
 import { paths } from "./paths";
 import s from "./page.module.css";
 
@@ -88,14 +89,7 @@ export default function Navigation({ en, slug }: { en: boolean; slug?: string })
   return (
     <nav aria-label={en ? "Main" : "Principal"}>
       <div className={s.desktop}>{items.slice(0, -1)}</div>
-      <a className={s.language} href={slug ? other.project(slug) : other.home}
-        hrefLang={en ? "pt-BR" : "en"} lang={en ? "pt-BR" : "en"}
-        aria-label={en ? "Mudar para português" : "Switch to English"}
-        onClick={event => {
-          if (!slug) event.currentTarget.hash = location.hash;
-        }}>
-        {en ? "PT" : "EN"}
-      </a>
+      <LanguageSwitch en={en} href={slug ? other.project(slug) : other.home} preserveHash={!slug} />
       <details className={s.menu} ref={menu}
         onBlur={event => {
           if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {

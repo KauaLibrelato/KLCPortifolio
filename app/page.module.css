@@ -651,7 +651,7 @@
 
 .header nav { display: flex; align-items: center; gap: clamp(1.2rem, 4vw, 3rem); }
 .header nav .desktop { gap: clamp(2rem, 4vw, 4rem); }
-.header nav a.language {
+.language, .header nav a.language {
   display: grid;
   place-items: center;
   width: 44px;
@@ -659,9 +659,13 @@
   padding: 0;
   border-radius: 50%;
   border: 1px solid #afc4db66;
-  font: 600 0.95rem var(--font-klc-mono), monospace;
 }
-.language:is(:hover,:focus-visible), .signature a:hover { color: var(--klc-laranja); }
+.language svg { border-radius: 3px; }
+.language:is(:hover,:focus-visible), .header nav a.language:is(:hover,:focus-visible) {
+  background: var(--klc-ardosia);
+  border-color: var(--klc-laranja);
+}
+.signature a:hover { color: var(--klc-laranja); }
 .list li:target { box-shadow: inset 4px 0 var(--klc-laranja); padding-left: 1rem; }
 .company:target > summary h3 { color: var(--klc-cobre); }
 .history h2 { overflow-wrap: anywhere; }
