@@ -659,7 +659,12 @@
   padding: 0;
 }
 .language svg { border-radius: 3px; }
-.language:hover svg { filter: brightness(1.15); }
+.language:is(:hover, :focus-visible) svg { filter: brightness(1.15); }
+@media (prefers-reduced-motion: no-preference) {
+  .language svg { transition: transform 200ms ease, filter 200ms ease; }
+  .language:is(:hover, :focus-visible) svg { transform: scale(1.2); }
+  .language:active svg { transform: scale(1.05); }
+}
 .language:focus-visible { outline-color: var(--klc-laranja); }
 .signature a:hover { color: var(--klc-laranja); }
 .list li:target { box-shadow: inset 4px 0 var(--klc-laranja); padding-left: 1rem; }
