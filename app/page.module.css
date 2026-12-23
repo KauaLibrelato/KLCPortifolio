@@ -696,3 +696,11 @@
 }
 .company:is(:target, :has(li:target))::details-content { transition: none; }
 .company:has(li:target) .list { animation: none; }
+
+/* Área de toque confortável em links pequenos, sem mudar o visual. */
+.category span { display: inline-block; }
+.rows a, .signature a:not(.logo), .missing > div:last-child a:not(.cta) { padding-block: 0.7rem; }
+@media (max-width: 700px) {
+  .company[open] h3 { transform: none; }
+  .dots button { width: 40px; height: 44px; }
+}

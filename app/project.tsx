@@ -51,7 +51,9 @@ export default async function ProjectPage({ params, en }: Props & { en: boolean 
         <div className={s.wrap + " " + s.intro}>
           <a className={s.projectBack} href={route.back(project.slug)}><span aria-hidden="true">←</span> {en ? "Projects" : "Projetos"}</a>
           <p className={s.category}>
-            {project.company ? `${en ? "Professional project" : "Projeto profissional"} · ${project.company}` : (en ? "Personal project" : "Projeto pessoal")}
+            {project.company
+              ? <>{en ? "Professional project" : "Projeto profissional"} · <span>{project.company}</span></>
+              : (en ? "Personal project" : "Projeto pessoal")}
           </p>
           <h1>{project.name}</h1>
           {project.summary && <p>{project.summary}</p>}
