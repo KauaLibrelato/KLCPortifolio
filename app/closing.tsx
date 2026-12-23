@@ -11,7 +11,7 @@ export default function Closing({ en }: { en: boolean }) {
           <p>{en
             ? "Want to know more about one of these projects? Message me on LinkedIn or on social media."
             : "Quer saber mais sobre algum projeto? Me chama no LinkedIn ou nas redes."}</p>
-          <a className={s.closingCta} href={contacts.LinkedIn} target="_blank" rel="noopener">
+          <a className={s.cta + " " + s.ctaDark} href={contacts.LinkedIn} target="_blank" rel="noopener">
             {en ? "Message me on LinkedIn" : "Chamar no LinkedIn"} <span aria-hidden="true">↗</span>
           </a>
         </div>
