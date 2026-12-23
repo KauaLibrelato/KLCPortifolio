@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import Script from "next/script";
 import { siteUrl } from "./seo";
 import "./globals.css";
 
@@ -17,7 +18,17 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt-BR" className={geist.variable}>
-      <body id="inicio">{children}</body>
+      <body id="inicio">
+        {children}
+        {process.env.NODE_ENV === "production" && (
+          <Script
+            type="module"
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: "1138f0bf8eec4f0ab85a4ca6ca63d67e" })}
+            strategy="afterInteractive"
+          />
+        )}
+      </body>
     </html>
   );
 }
