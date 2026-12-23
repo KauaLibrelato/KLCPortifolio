@@ -45,8 +45,8 @@ export const courses: Record<string, { course: string; period: string; status: s
 export const projects: Record<string, Pick<PortfolioProject, "summary" | "context" | "contribution" | "result">> = {
   "picpay-empresas": {
     summary: "Sign-in, access management and password resets.",
-    context: "The Experiência Segura team helps users sign in to PicPay Empresas, manage access and recover their accounts if they forget their passwords.",
-    contribution: "I build and maintain backend services for authentication, role-based access and password resets.",
+    context: "PicPay Empresas offers a digital account for registered businesses in Brazil. On the Experiência Segura team, I work on sign-in, access management and account recovery.",
+    contribution: "I build and maintain the backend services behind these flows. I investigate issues reported by support, fix bugs and update services. I also work on account security checks and email notifications.",
   },
   nddmove: {
     summary: "Route management and proof of delivery, including offline capture.",
