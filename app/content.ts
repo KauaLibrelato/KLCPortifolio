@@ -150,7 +150,7 @@ const professional: { id: string; company: string; technologies: string[]; sourc
         },
         summary: "Laudos e imagens de vistorias.",
         context: "O vistoriador revisa o laudo enviado pelo atendente e anexa as fotos diretamente no aplicativo, sem precisar transferi-las entre aparelhos.",
-        contribution: "Participei da manutenção e da atualização do iZY Vistoriador, migrando versões legadas para versões mais recentes.",
+        contribution: "Corrigi falhas no envio de fotos das vistorias e na listagem de vistorias já realizadas. Também participei da manutenção do aplicativo e das atualizações de versão para publicação nas lojas.",
       },
     ],
   },

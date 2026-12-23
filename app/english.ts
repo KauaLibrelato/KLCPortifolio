@@ -61,7 +61,7 @@ export const projects: Record<string, Pick<PortfolioProject, "summary" | "contex
   "izy-vistoriador": {
     summary: "Inspection reports and photos.",
     context: "Inspectors can review reports and attach photos in the app without transferring them between devices.",
-    contribution: "I helped maintain iZY Vistoriador and upgrade legacy versions.",
+    contribution: "I fixed issues with uploading inspection photos and displaying completed inspections. I also helped maintain the app and update it for app store releases.",
   },
   "livros-escolares": {
     summary: "Shopping for school supplies and uniforms.",
