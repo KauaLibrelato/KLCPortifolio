@@ -2,7 +2,7 @@ export const profile = {
   first: "Kauã",
   last: "Librelato",
   role: "Engenheiro de software",
-  introduction: "No NDDMove, desenvolvi recursos que funcionam sem internet. Hoje, trabalho no backend de login e gestão de acessos do PicPay Empresas.",
+  introduction: "Do mobile ao backend, gosto de construir produtos, explorar novas tecnologias e compartilhar o que aprendo pelo caminho.",
   handle: "@klc_dev",
 };
 

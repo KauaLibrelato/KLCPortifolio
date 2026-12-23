@@ -2,7 +2,7 @@ import { details, education, experience, type PortfolioProject } from "./content
 
 export const englishProfile = {
   role: "Software engineer",
-  introduction: "I built offline features for the NDDMove mobile app. Today I work on the backend for sign-in and access management at PicPay Empresas.",
+  introduction: "From mobile apps to backend services, I enjoy building products, exploring new technologies and sharing what I learn along the way.",
 };
 
 export const jobs: Record<string, { description: string; periods: string[] }> = {
