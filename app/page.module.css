@@ -496,61 +496,7 @@
   line-height: 1.5;
   text-wrap: pretty;
 }
-.tools, .tools button, .shareBox form, .shareBox > div {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-}
-.tools, .shareBox form { justify-content: space-between; }
-.tools button {
-  font: inherit;
-  color: inherit;
-  background: transparent;
-  border: 0;
-  min-height: 44px;
-  cursor: pointer;
-  padding: 0;
-}
-.tools > button {
-  border: 1px solid #afc4db80;
-  border-radius: 0.6rem;
-  padding-inline: clamp(0.6rem, 2vw, 1.1rem);
-  font-weight: 550;
-}
-.tools > button:is(:hover, :focus-visible) { background: var(--klc-ardosia); border-color: var(--klc-laranja); }
-.tools svg { color: var(--klc-laranja); }
-.shareBox {
-  width: min(92vw, 29rem);
-  background: var(--klc-marinho);
-  color: var(--klc-marfim);
-  padding: clamp(1.2rem, 4vw, 2rem);
-  border: 1px solid #afc4db55;
-  border-radius: 1.2rem;
-}
-.shareBox::backdrop { background: #021025b8; }
-.shareBox h2 { font-size: 1.6rem; }
-.shareBox form button { justify-content: center; font-size: 1.9rem; min-width: 44px; }
-.shareBox p { margin-block: 1rem 0.6rem; color: var(--klc-nevoa); }
-.shareBox input {
-  width: 100%;
-  padding: 0.8rem;
-  font: 1rem var(--font-klc-mono), monospace;
-  color: inherit;
-  background: var(--klc-ardosia);
-  border: 0;
-  border-radius: 0.45rem;
-}
-.shareBox > div { margin-top: 1.2rem; flex-wrap: wrap; }
-.shareBox > div button {
-  justify-content: center;
-  padding-inline: 1rem;
-  font-weight: 650;
-  background: var(--klc-ardosia);
-  border-radius: 0.45rem;
-}
-.shareBox > div button:first-child { background: var(--klc-laranja); color: var(--klc-marinho); }
-.shareBox button:hover { text-decoration: underline; }
-.shareBox small { display: block; margin-top: 0.8rem; min-height: 1.3em; }
+.projectBack { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; }
 .gallery {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
@@ -631,7 +577,7 @@
   from { opacity: 0.85; transform: translateY(7px); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .project .intro, .project .paper > div, .shareBox[open] { animation: enter 240ms ease-out; }
+  .project .intro, .project .paper > div { animation: enter 240ms ease-out; }
   .neighbors b { transition: transform 180ms; }
   .neighbors a[rel="prev"]:hover b { transform: translateX(-4px); }
   .neighbors a[rel="next"]:hover b { transform: translateX(4px); }
@@ -649,8 +595,7 @@
   }
 }
 @media (max-width: 440px) {
-  .tools > a, .tools > button { font-size: 0.95rem; }
-  .tools > button { gap: 0.4rem; }
+  .intro .projectBack { font-size: 0.95rem; }
   .neighbors a { font-size: 1.08rem; }
 }
 

@@ -49,7 +49,7 @@ for (const en of [false, true]) {
       assert.ok(sitemap.some(url => url.href === origin + path));
       assert.ok(project.includes('<html lang="' + lang + '"'));
       assert.ok(project.includes('href="' + home + '#project-' + slug + '"'));
-      assert.ok(project.includes(en ? "Share project" : "Compartilhar projeto"));
+      assert.doesNotMatch(project, /Share project|Compartilhar projeto/);
       for (const [rel, adjacent] of [["prev", slugs[i+1]], ["next", slugs[i-1]]]) {
         const tag = project.match(new RegExp('<a[^>]*rel="' + rel + '"[^>]*>'))?.[0];
         assert.equal(tag?.match(/href="([^"]+)"/)?.[1], adjacent && root + adjacent + "/", slug + " " + rel);

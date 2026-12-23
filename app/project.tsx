@@ -4,8 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { details } from "./content";
-import { fullName, pageMetadata, siteUrl } from "./seo";
-import ShareProject from "./share";
+import { fullName, pageMetadata } from "./seo";
 import { Bit, Footer, Header } from "./shared";
 import s from "./page.module.css";
 
@@ -50,10 +49,7 @@ export default async function ProjectPage({ params, en }: Props & { en: boolean 
       <main id="conteudo" className={s.project} tabIndex={-1} key={project.slug}>
         <div className={s.progress} aria-hidden="true" />
         <div className={s.wrap + " " + s.intro}>
-          <div className={s.tools}>
-            <a href={route.back(project.slug)}><span aria-hidden="true">←</span> {en ? "Projects" : "Projetos"}</a>
-            <ShareProject en={en} title={project.name} url={new URL(route.project(project.slug), siteUrl).href} />
-          </div>
+          <a className={s.projectBack} href={route.back(project.slug)}><span aria-hidden="true">←</span> {en ? "Projects" : "Projetos"}</a>
           <p className={s.category}>
             {project.company ? `${en ? "Professional project" : "Projeto profissional"} · ${project.company}` : (en ? "Personal project" : "Projeto pessoal")}
           </p>

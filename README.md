@@ -81,7 +81,7 @@ Em `app/content.ts`, edite o perfil, os contatos, a trajetória e as listas de p
 
 Rascunhos também fazem parte do código-fonte. Mantenha dados internos fora do repositório. As fontes de referência são o [LinkedIn](https://br.linkedin.com/in/kaua-librelato-da-costa) e o [GitHub](https://github.com/KauaLibrelato). Refaça o build local após editar os dados se estiver usando `npm start`.
 
-O campo `image` define a capa. Para exibir imagens abaixo do texto, adicione uma lista em `gallery`. Cada item usa `src`, `alt`, `width`, `height` e, se necessário, `caption`. Use somente imagens reais autorizadas. A navegação separa projetos profissionais e pessoais. Em cada categoria, “Anterior” aponta para o item abaixo na lista e “Próximo” para o item acima. Nas extremidades, só aparece a direção disponível. O compartilhamento usa o endereço de produção definido em `app/seo.ts`.
+O campo `image` define a capa. Para exibir imagens abaixo do texto, adicione uma lista em `gallery`. Cada item usa `src`, `alt`, `width`, `height` e, se necessário, `caption`. Use somente imagens reais autorizadas. A navegação separa projetos profissionais e pessoais. Em cada categoria, “Anterior” aponta para o item abaixo na lista e “Próximo” para o item acima. Nas extremidades, só aparece a direção disponível.
 
 ## Estrutura
 
