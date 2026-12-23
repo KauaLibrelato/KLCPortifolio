@@ -41,6 +41,7 @@ export default function Home() {
             <p className={s.handle}>{profile.handle}</p>
             <h1>{profile.first}<br />{profile.last}</h1>
             <p className={s.role}>{profile.role}</p>
+            <p className={s.bio}>{profile.introduction}</p>
             <a className={s.cta} href="#projetos">Ver projetos <span aria-hidden="true">↓</span></a>
           </div>
           <Portrait />

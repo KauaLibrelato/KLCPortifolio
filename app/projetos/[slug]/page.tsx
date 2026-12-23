@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { details } from "../../content";
-import { fullName, pageMetadata } from "../../seo";
+import { fullName, pageMetadata, siteUrl } from "../../seo";
+import ShareProject from "./share";
 import { Bit, Footer, Header } from "../../shared";
 import s from "../../page.module.css";
 
@@ -31,6 +32,9 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function ProjectPage({ params }: Props) {
   const project = await getProject(params);
+  const index = details.indexOf(project);
+  const previous = details[(index + details.length - 1) % details.length];
+  const next = details[(index + 1) % details.length];
   const sections = [
     ["Contexto", project.context],
     ["Contribuição", project.contribution],
@@ -39,9 +43,13 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <>
       <Header detail />
-      <main id="conteudo" tabIndex={-1}>
+      <main id="conteudo" className={s.project} tabIndex={-1} key={project.slug}>
+        <div className={s.progress} aria-hidden="true" />
         <div className={s.wrap + " " + s.intro}>
-          <Link href="/#projetos"><span aria-hidden="true">←</span> Voltar aos projetos</Link>
+          <div className={s.tools}>
+            <Link href="/#projetos" prefetch={false}><span aria-hidden="true">←</span> Projetos</Link>
+            <ShareProject title={project.name} url={new URL(`projetos/${project.slug}/`, siteUrl).href} />
+          </div>
           <p className={s.category}>
             {project.company ? `Projeto profissional · ${project.company}` : "Projeto pessoal"}
           </p>
@@ -66,7 +74,31 @@ export default async function ProjectPage({ params }: Props) {
                 <div><dt>Referência</dt><dd><a href={project.source}>Projetos no LinkedIn ↗</a></dd></div>
               )}
             </dl>
-            <Link className={s.return} href="/#projetos"><Bit /> Todos os projetos <span aria-hidden="true">→</span></Link>
+            {!!project.gallery?.length && (
+              <section className={s.gallery} aria-label="Galeria do projeto">
+                {project.gallery.map(({ src, alt, width, height, caption }) => (
+                  <figure key={src}>
+                    <a href={src} target="_blank" rel="noopener" aria-label={`Ampliar em nova aba: ${alt}`}>
+                      <Image src={src} alt={alt} width={width} height={height} />
+                    </a>
+                    {caption && <figcaption>{caption}</figcaption>}
+                  </figure>
+                ))}
+              </section>
+            )}
+            {details.length > 1 && (
+              <nav className={s.neighbors} aria-label="Navegar entre projetos">
+                <Link href={`/projetos/${previous.slug}/`} prefetch={false}>
+                  <span><b aria-hidden="true">←</b> Anterior</span>
+                  {previous.name}
+                </Link>
+                <Link href={`/projetos/${next.slug}/`} prefetch={false}>
+                  <span>Próximo <b aria-hidden="true">→</b></span>
+                  {next.name}
+                </Link>
+              </nav>
+            )}
+            <Link className={s.return} href="/#projetos" prefetch={false}><Bit /> Todos os projetos <span aria-hidden="true">→</span></Link>
           </div>
         </div>
       </main>

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={geist.variable}>
+    <html lang="pt-BR" className={geist.variable} data-scroll-behavior="smooth">
       <body id="inicio">
         {children}
         {process.env.NODE_ENV === "production" && (

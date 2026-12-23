@@ -2,6 +2,7 @@ export const profile = {
   first: "Kauã",
   last: "Librelato",
   role: "Engenheiro de software",
+  introduction: "Desenvolvo aplicativos e serviços de backend. Hoje, trabalho com login e gestão de acessos no PicPay Empresas.",
   handle: "@klc_dev",
 };
 
@@ -65,6 +66,8 @@ export const education = [
   },
 ];
 
+type ProjectImage = { src: string; alt: string; width: number; height: number; caption?: string };
+
 type Project = {
   slug: string;
   name: string;
@@ -74,7 +77,8 @@ type Project = {
   contribution?: string;
   result?: string;
   technologies?: string[];
-  image?: { src: string; alt: string; width: number; height: number };
+  image?: ProjectImage;
+  gallery?: ProjectImage[];
   source?: string;
 };
 
