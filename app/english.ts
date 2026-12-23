@@ -43,6 +43,11 @@ export const courses: Record<string, { course: string; period: string; status: s
 };
 
 export const projects: Record<string, Pick<PortfolioProject, "summary" | "context" | "contribution" | "result">> = {
+  "quebra-ou-escala": {
+    summary: "A game about running a startup.",
+    context: "Quebra ou Escala (“Break or Scale”) is a browser game in which you found a startup and make one decision per round. Each choice affects cash, revenue and the team. A run can end in bankruptcy, an acquisition, a sustainable business or another of its 17 endings.",
+    contribution: "I designed and built the game. I kept the rules separate from the interface so every run can be tested and reproduced: the same scenario with the same choices always leads to the same ending. To balance the game, I simulated 10,000 automated runs.",
+  },
   "picpay-empresas": {
     summary: "Sign-in, access management and password resets.",
     context: "PicPay Empresas offers a digital account for registered businesses in Brazil. On the Experiência Segura team, I work on sign-in, access management and account recovery.",

@@ -81,7 +81,7 @@ Em `app/content.ts`, edite o perfil, os contatos, a trajetória e as listas de p
 
 Rascunhos também fazem parte do código-fonte. Mantenha dados internos fora do repositório. As fontes de referência são o [LinkedIn](https://br.linkedin.com/in/kaua-librelato-da-costa) e o [GitHub](https://github.com/KauaLibrelato). Refaça o build local após editar os dados se estiver usando `npm start`.
 
-As fotos aparecem na linha “Fotos”, logo depois do contexto. O campo `image` define a primeira e a lista `gallery` acrescenta as demais. Cada item usa `src`, `alt`, `width`, `height` e, se necessário, `caption` ou `store`. A página mostra só o botão “Ver fotos”, que abre um carrossel flutuante sobre a página desfocada. As imagens carregam apenas quando ele é aberto. Use somente imagens reais autorizadas. A navegação separa projetos profissionais e pessoais. Em cada categoria, “Anterior” aponta para o item abaixo na lista e “Próximo” para o item acima. Nas extremidades, só aparece a direção disponível.
+As fotos aparecem na linha “Fotos”, logo depois do contexto. O campo `image` define a primeira e a lista `gallery` acrescenta as demais. Cada item usa `src`, `alt`, `width`, `height` e, se necessário, `altEn`, `caption` ou `store`. O campo `site` mostra um link para o projeto no ar. A página mostra só o botão “Ver fotos”, que abre um carrossel flutuante sobre a página desfocada. As imagens carregam apenas quando ele é aberto. Use somente imagens reais autorizadas. A navegação separa projetos profissionais e pessoais. Em cada categoria, “Anterior” aponta para o item abaixo na lista e “Próximo” para o item acima. Nas extremidades, só aparece a direção disponível.
 
 ## Estrutura
 

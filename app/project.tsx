@@ -71,6 +71,12 @@ export default async function ProjectPage({ params, en }: Props & { en: boolean 
               {!!project.technologies?.length && (
                 <div><dt>{en ? "Technologies" : "Tecnologias"}</dt><dd>{project.technologies.join(" · ")}</dd></div>
               )}
+              {project.site && (
+                <div>
+                  <dt>{en ? "Live" : "No ar"}</dt>
+                  <dd><a href={project.site.url} target="_blank" rel="noopener">{en ? project.site.labelEn : project.site.label} <span aria-hidden="true">↗</span></a></dd>
+                </div>
+              )}
               {project.stores && (
                 <div>
                   <dt>{en ? "App listings" : "Lojas do aplicativo"}</dt>

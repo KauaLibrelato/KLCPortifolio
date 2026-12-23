@@ -14,7 +14,7 @@ export default function Photos({ name, photos, en }: { name: string; photos: Pro
   const several = total > 1;
   const store = photos.find(photo => photo.store)?.store;
   const describe = (photo: ProjectImage, i: number) =>
-    (photo.store ? (en ? `Official screenshot of ${name}` : `Captura oficial de ${name}`) : photo.alt)
+    (photo.store ? (en ? `Official screenshot of ${name}` : `Captura oficial de ${name}`) : (en && photo.altEn) || photo.alt)
     + (several ? ` (${i + 1} ${en ? "of" : "de"} ${total})` : "");
   const step = () => {
     const [first, second] = track.current?.children ?? [];

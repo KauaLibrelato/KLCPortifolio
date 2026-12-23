@@ -66,7 +66,7 @@ export const education = [
   },
 ];
 
-export type ProjectImage = { src: string; alt: string; width: number; height: number; caption?: string; store?: "Google Play" };
+export type ProjectImage = { src: string; alt: string; altEn?: string; width: number; height: number; caption?: string; store?: "Google Play" };
 
 type Project = {
   slug: string;
@@ -79,13 +79,27 @@ type Project = {
   technologies?: string[];
   image?: ProjectImage;
   gallery?: ProjectImage[];
+  site?: { url: string; label: string; labelEn: string };
   stores?: { appStore?: string; appStoreVersion?: string; googlePlay?: string };
 };
 
 const personal: Project[] = [
+  {
+    slug: "quebra-ou-escala", name: "Quebra ou Escala", status: "published",
+    image: { src: "/projetos/quebra-ou-escala.webp", alt: "Rodada do Quebra ou Escala com duas decisões e os indicadores da startup", altEn: "A Quebra ou Escala round with two decisions and the startup’s metrics", width: 585, height: 1140 },
+    gallery: [
+      { src: "/projetos/quebra-ou-escala-2.webp", alt: "Evento de risco alto sobre uma credencial vazada", altEn: "High-risk event about a leaked credential", width: 585, height: 1140 },
+      { src: "/projetos/quebra-ou-escala-3.webp", alt: "Proposta de aquisição da startup, com opções para aceitar ou recusar", altEn: "Acquisition offer for the startup, with options to accept or decline", width: 585, height: 1140 },
+      { src: "/projetos/quebra-ou-escala-4.webp", alt: "Resultado final Negócio indie de verdade e os momentos marcantes da partida", altEn: "Final result, a true indie business, with the key moments of the run", width: 585, height: 1140 },
+    ],
+    site: { url: "https://quebra-ou-escala.vercel.app/", label: "Jogar no navegador", labelEn: "Play in the browser (in Portuguese)" },
+    summary: "Jogo sobre administrar uma startup.",
+    context: "Quebra ou Escala é um jogo de navegador em que você funda uma startup e toma uma decisão por rodada. Cada escolha afeta o caixa, a receita e a equipe. A partida pode acabar em falência, aquisição, negócio sustentável ou em outro dos 17 finais.",
+    contribution: "Criei e desenvolvi o jogo. Separei as regras da interface para que cada partida possa ser testada e reproduzida: o mesmo cenário, com as mesmas escolhas, leva sempre ao mesmo final. Para ajustar o equilíbrio, simulei 10 mil partidas automáticas.",
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vitest", "Playwright"],
+  },
   { slug: "casa-fratoni", name: "Casa Fratoni", status: "draft" },
   { slug: "boteco-do-centro", name: "Boteco do Centro", status: "draft" },
-  { slug: "quebra-ou-escala", name: "Quebra ou Escala", status: "draft" },
   { slug: "estuda-ai", name: "EstudaAi", status: "draft" },
   { slug: "ninho", name: "Ninho", status: "draft" },
 ];
