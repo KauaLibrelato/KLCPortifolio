@@ -137,10 +137,14 @@
   --bit-lift: -12px;
   transform-origin: center;
 }
+/* A abertura fica acima da seção seguinte: o Bit passa da borda. */
+.hero { z-index: 1; }
 .hero > .bit { position: absolute; right: 0; bottom: 0; translate: 0 25%; z-index: 1; }
 .paper {
   color: var(--klc-marinho);
-  background: var(--klc-marfim);
+  position: relative;
+  isolation: isolate;
+  background: var(--luz-clara);
   padding-block: clamp(3.5rem, 6vw, 5.5rem);
 }
 .rows > div {
@@ -195,9 +199,12 @@
   position: absolute;
   inset: 0 calc(50% - 50vw);
   z-index: -1;
-  background: url("/brand/fundo-grade.svg") center / 960px auto;
-  mask-image: linear-gradient(110deg, black, transparent 42%, transparent 66%, black);
-  opacity: 0.35;
+  background:
+    radial-gradient(ellipse at 88% 8%, #ff821f38, transparent 34%),
+    linear-gradient(#afc4db14 1px, transparent 1px) center / 68px 68px,
+    linear-gradient(90deg, #afc4db14 1px, transparent 1px) center / 68px 68px,
+    radial-gradient(ellipse at 22% 88%, #285b91, transparent 58%),
+    var(--klc-marinho);
 }
 
 .studies { list-style: none; margin-top: clamp(2rem, 4vw, 4rem); }
@@ -233,9 +240,10 @@
   .studies li { grid-template-columns: 100%; gap: 0.8rem; }
   .studies li > div:last-child { text-align: left; }
 }
-@media (max-width: 430px) {
-  .contact { justify-content: center; flex-direction: column; }
-  .contact nav { gap: 1rem; }
+/* Ícones à esquerda: o botão de voltar ao topo fica livre no canto direito. */
+@media (max-width: 840px) {
+  .contact { justify-content: flex-start; align-items: flex-start; flex-direction: column; }
+  .contact nav { gap: 0.75rem; margin-left: -10px; }
 }
 
 .intro { padding-block: 2rem clamp(4rem, 7vw, 7rem); }
@@ -398,7 +406,7 @@
 }
 
 @media (max-width: 700px) {
-  .contact { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  .contact { padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
   .wrap { width: 88%; }
   .desktop { display: none; }
   .menu { display: block; }
@@ -591,8 +599,7 @@
 .professional .card:nth-child(-n + 5) { grid-column: span 4; --cover-height: min(27vw, 24.5rem); }
 .professional .card:nth-child(1) { grid-column: span 7; --cover-height: min(34vw, 31rem); }
 .professional .card:nth-child(2) { grid-column: span 5; --cover-height: min(34vw, 31rem); }
-.personal .card { grid-column: span 5; --cover-height: min(30vw, 27rem); }
-.personal .card:nth-child(4n + 1), .personal .card:nth-child(4n) { grid-column: span 7; }
+.personal .card { grid-column: span 6; }
 .card a { display: block; border-radius: 1rem; outline-color: var(--klc-cobre); }
 .card a:hover { text-decoration: none; }
 .card h3 { margin-top: 1rem; font-size: clamp(1.2rem, 1.6vw, 1.45rem); letter-spacing: -0.03em; }
@@ -604,10 +611,24 @@
 .cover { position: relative; display: flex; justify-content: center; align-items: flex-start; gap: 4%; overflow: clip; }
 .cover img { display: block; height: auto; box-shadow: 0 1.25rem 2.5rem #061d3b38; }
 .card .cover { height: var(--cover-height); border-radius: 1rem; background: var(--tone); }
-.cover[data-tone="marinho"] { --tone: var(--klc-marinho); }
-.cover[data-tone="laranja"] { --tone: var(--klc-laranja); }
-.cover[data-tone="nevoa"] { --tone: var(--klc-nevoa); }
-.cover[data-tone="pessego"] { --tone: color-mix(in srgb, var(--klc-laranja) 34%, var(--klc-marfim)); }
+/* Fundos dos posts: grade no marinho, diagonais no laranja, pontos na névoa e órbitas no pêssego. */
+.cover[data-tone="marinho"] { --tone:
+  radial-gradient(ellipse at 100% 100%, #ff821f6b, transparent 46%),
+  linear-gradient(#afc4db26 1px, transparent 1px) 0 0 / 44px 44px,
+  linear-gradient(90deg, #afc4db26 1px, transparent 1px) 0 0 / 44px 44px,
+  radial-gradient(ellipse at 62% 30%, #2f6cab, transparent 66%),
+  var(--klc-marinho); }
+.cover[data-tone="laranja"] { --tone: var(--diagonais), var(--luz-laranja); }
+.cover[data-tone="nevoa"] { --tone:
+  radial-gradient(circle, #1d355747 1.5px, transparent 1.6px) 0 0 / 18px 18px,
+  radial-gradient(ellipse at 0 0, #faf4e8, transparent 58%),
+  radial-gradient(ellipse at 100% 100%, #6f9ac9, transparent 70%),
+  var(--klc-nevoa); }
+.cover[data-tone="pessego"] { --tone:
+  repeating-radial-gradient(ellipse 130% 90% at 108% 104%, transparent 0 1.7rem, #aa400940 1.75rem 1.82rem, transparent 1.87rem),
+  radial-gradient(ellipse at 100% 0, #c9dcf0, transparent 55%),
+  radial-gradient(ellipse at 0 100%, #ff9a47, transparent 72%),
+  #ffe3c6; }
 /* As larguras fazem as telas passarem da base do cartão, sem flutuar. */
 .card .cover:not([data-wide]) img { width: 46%; border-radius: 0.85rem; margin-top: 32%; }
 .card .cover:not([data-wide]) img:nth-child(1) { order: 1; margin-top: 18%; }
@@ -617,7 +638,9 @@
 .professional .card:nth-child(1) .cover img:nth-child(3) { order: 2; margin-top: 30%; }
 .professional .card:nth-child(n + 6) .cover img:nth-child(n) { width: 68%; margin-top: 13%; }
 .professional .card:nth-child(n + 6) .cover img:nth-child(2) { display: none; }
-.card .cover[data-wide] img { position: absolute; left: 7%; top: 11%; width: max(100%, var(--cover-height) * 1.5); max-width: none; border-radius: 0.6rem 0 0 0; }
+/* Telas web aparecem inteiras, no centro do cartão. */
+.card .cover[data-wide] { height: auto; aspect-ratio: 3 / 2; align-items: center; }
+.card .cover[data-wide] img { width: 86%; border-radius: 0.6rem; }
 
 /* Experiência: cada empresa é um degrau, até o trabalho atual. */
 .steps { list-style: none; display: grid; grid-template-columns: 1fr 1fr 1fr 1.45fr; gap: 0 clamp(1.25rem, 2.2vw, 2rem); margin-top: -3rem; --rise: clamp(3rem, 5.4vw, 5rem); }
@@ -643,7 +666,7 @@
 .education .studies li:first-child { border-top: 0; padding-top: 0.4rem; }
 
 /* Convite final */
-.closing { background: var(--klc-laranja); color: var(--klc-marinho); overflow: clip; view-timeline: --closing; }
+.closing { background: var(--diagonais), var(--luz-laranja); color: var(--klc-marinho); overflow: clip; view-timeline: --closing; }
 .closing > div { display: grid; grid-template-columns: 1fr minmax(0, 46%); align-items: center; gap: 4%; }
 .closing > div > div { padding-block: clamp(3rem, 6vw, 5.5rem); }
 .closing h2 { font-size: clamp(2.75rem, 6.6vw, 6rem); }
@@ -659,11 +682,13 @@
 .project .intro h1 { font-size: clamp(2.7rem, 5.6vw, 5.25rem); overflow-wrap: break-word; }
 .opening { position: relative; min-height: clamp(20rem, 36vw, 32rem); padding: 0; border: 0; background: none; cursor: pointer; overflow: clip; }
 .opening:focus-visible { outline: 3px solid var(--klc-laranja); outline-offset: -3px; }
-.opening:has([data-wide]) { margin-right: calc(-1 * max(7vw, (100vw - 77.5rem) / 2)); }
-.opening .cover { position: absolute; inset: 0; }
+.opening:has([data-wide]) { min-height: 0; align-self: center; margin-block: 2.5rem; border-radius: 0.75rem; overflow: visible; }
+.opening:has([data-wide]):focus-visible { outline-offset: 4px; }
+.opening .cover:not([data-wide]) { position: absolute; inset: 0; }
 .opening .cover:not([data-wide]) img { width: 43%; border-radius: 1.1rem; margin-top: 28%; }
 .opening .cover:not([data-wide]) img:nth-child(1) { order: 1; margin-top: 11%; }
-.opening .cover[data-wide] img { position: absolute; left: 0; top: 14%; width: auto; max-width: none; height: 96%; border-radius: 0.75rem 0 0 0; }
+.opening .cover[data-wide] { overflow: visible; }
+.opening .cover[data-wide] img { width: 100%; border-radius: 0.75rem; box-shadow: 0 1.5rem 3.5rem #020c1a99; }
 .project .rows > div { grid-template-columns: 27% minmax(0, 1fr); }
 .project .rows dd { max-width: 62ch; }
 
@@ -689,7 +714,7 @@
 }
 @media (max-width: 900px) {
   .professional .card:nth-child(n) { grid-column: span 6; --cover-height: 50vw; }
-  .professional .card:nth-child(-n + 2), .professional .card:last-child, .personal .card:nth-child(n) { grid-column: 1 / -1; --cover-height: 54vw; }
+  .professional .card:nth-child(-n + 2), .professional .card:last-child { grid-column: 1 / -1; --cover-height: 54vw; }
   .professional .card:last-child .cover img:nth-child(n) { display: block; width: 40%; }
   .professional .card:last-child .cover img:nth-child(2) { margin-top: 24%; }
   .steps { grid-template-columns: 100%; gap: 2.5rem; margin-top: 2.25rem; }
@@ -709,5 +734,42 @@
   .project .intro > div { padding-bottom: 1.75rem; }
   .project .rows > div { grid-template-columns: 100%; }
   .opening { min-height: 62vw; }
-  .opening:has([data-wide]) { margin-right: -6vw; }
+  .opening:has([data-wide]) { min-height: 0; margin-block: 0.5rem 3rem; }
+  .personal .card { grid-column: 1 / -1; }
+}
+
+/* Rodapé com grade e luz de borda a borda. Tudo se apaga antes do fim, para não marcar emenda. */
+.contact { position: relative; isolation: isolate; border-top: 0; }
+.contact::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 50vw);
+  background:
+    linear-gradient(transparent 20%, var(--klc-marinho)),
+    linear-gradient(#afc4db1f 1px, transparent 1px) center top / 44px 44px,
+    linear-gradient(90deg, #afc4db1f 1px, transparent 1px) center top / 44px 44px,
+    radial-gradient(ellipse at 20% 0, #285b91, transparent 62%),
+    var(--klc-marinho);
+}
+/* Pontos só nos cantos, longe dos textos. */
+.paper::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(circle, #285b9159 1.5px, transparent 1.6px) 0 0 / 22px 22px;
+  mask-image: radial-gradient(ellipse 34% 24rem at 100% 0, black, transparent), radial-gradient(ellipse 22% 26rem at 0 100%, black, transparent);
+}
+@media (max-width: 700px) {
+  .paper::before { mask-image: radial-gradient(ellipse 60% 5rem at 100% 0, black, transparent), radial-gradient(ellipse 60% 4rem at 0 100%, black, transparent); }
+}
+/* No celular o texto ocupa a largura toda: as listras escuras descem para trás do personagem. */
+@media (max-width: 900px) {
+  .closing { --diagonais:
+      linear-gradient(129deg, transparent 84%, #061d3b85 84.1% 86.4%, transparent 86.5%),
+      linear-gradient(129deg, transparent 67%, #061d3b42 67.1% 68.6%, transparent 68.7%),
+      linear-gradient(105deg, #ffa53f 18%, transparent 62%),
+      repeating-linear-gradient(129deg, transparent 0 3.4rem, #ffd59a61 3.45rem 4.7rem, transparent 4.75rem 6rem);
+  }
 }

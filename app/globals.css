@@ -22,6 +22,18 @@
   --klc-nevoa: #afc4db;
   --klc-grafite: #465c75;
   --klc-cobre: #aa4009;
+  /* Luzes e grafismos aprovados nos modelos do KLC Studio. As diagonais seguem o ângulo da ponta do K. */
+  --luz-clara:
+    radial-gradient(ellipse 46% 34rem at 0 0, #ffd9b3, transparent),
+    radial-gradient(ellipse 52% 42rem at 100% 0, #c3d6ec, transparent),
+    radial-gradient(ellipse 50% 30rem at 100% 100%, #ffdcb8, transparent),
+    var(--klc-marfim);
+  --luz-laranja: linear-gradient(135deg, #ffb95e, #ff821f 52%, #ee6a0c);
+  --diagonais:
+    linear-gradient(129deg, transparent 71%, #061d3b85 71.1% 73.4%, transparent 73.5%),
+    linear-gradient(129deg, transparent 50%, #061d3b42 50.1% 51.6%, transparent 51.7%),
+    linear-gradient(105deg, #ffa53f 18%, transparent 62%),
+    repeating-linear-gradient(129deg, transparent 0 3.4rem, #ffd59a61 3.45rem 4.7rem, transparent 4.75rem 6rem);
   --font-klc-mono: "Geist Mono KLC";
   --font-klc-pixel: "Geist Pixel KLC";
 }
@@ -43,7 +55,7 @@ html:has(dialog[open]) { overflow: hidden; }
 
 body {
   overflow-x: clip;
-  background: radial-gradient(ellipse at 0 80%, #204a76a6, transparent 40%), var(--klc-marinho);
+  background: var(--klc-marinho);
   color: var(--klc-marfim);
   min-height: 100vh;
   margin: 0;
