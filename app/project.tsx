@@ -1,9 +1,9 @@
 import { paths } from "./paths";
 import { projects } from "./english";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { details } from "./content";
+import Photos from "./photos";
 import { fullName, pageMetadata } from "./seo";
 import { Bit, Footer, Header } from "./shared";
 import s from "./page.module.css";
@@ -38,8 +38,8 @@ export default async function ProjectPage({ params, en }: Props & { en: boolean 
   const index = sequence.findIndex(item => item.slug === project.slug);
   const previous = sequence[index + 1];
   const next = sequence[index - 1];
+  const photos = [project.image, ...(project.gallery ?? [])].filter(image => image !== undefined);
   const sections = [
-    [en ? "Context" : "Contexto", project.context],
     [en ? "My contribution" : "Contribuição", project.contribution],
     [en ? "Outcome" : "Resultado", project.result],
   ];
@@ -58,24 +58,11 @@ export default async function ProjectPage({ params, en }: Props & { en: boolean 
         </div>
         <div className={s.paper}>
           <div className={s.wrap}>
-            {project.image && (
-              <figure className={s.projectMedia}>
-                <a href={project.image.src} target="_blank" rel="noopener"
-                  aria-label={en ? `Enlarge ${project.name} image in a new tab` : `Ampliar imagem de ${project.name} em nova aba`}>
-                  <Image className={s.cover} src={project.image.src}
-                    alt={project.image.store ? (en ? `Official screenshot of ${project.name}` : `Captura oficial de ${project.name}`) : project.image.alt}
-                    width={project.image.width} height={project.image.height} />
-                </a>
-                {(project.image.store || project.image.caption) && (
-                  <figcaption>
-                    {project.image.store
-                      ? (en ? `Official ${project.image.store} screenshot. The version shown may be newer than my work.` : `Captura oficial da ${project.image.store}. A versão exibida pode ser posterior à minha atuação.`)
-                      : project.image.caption}
-                  </figcaption>
-                )}
-              </figure>
-            )}
             <dl className={s.rows}>
+              {project.context && <div><dt>{en ? "Context" : "Contexto"}</dt><dd>{project.context}</dd></div>}
+              {!!photos.length && (
+                <div><dt>{en ? "Photos" : "Fotos"}</dt><dd><Photos name={project.name} photos={photos} en={en} /></dd></div>
+              )}
               {sections.map(([title, text]) => text && (
                 <div key={title}><dt>{title}</dt><dd>{text}</dd></div>
               ))}
@@ -97,18 +84,6 @@ export default async function ProjectPage({ params, en }: Props & { en: boolean 
                 </div>
               )}
             </dl>
-            {!!project.gallery?.length && (
-              <section className={s.gallery} aria-label={en ? "Project gallery" : "Galeria do projeto"}>
-                {project.gallery.map(({ src, alt, width, height, caption }) => (
-                  <figure key={src}>
-                    <a href={src} target="_blank" rel="noopener" aria-label={`${en ? "Enlarge in a new tab" : "Ampliar em nova aba"}: ${alt}`}>
-                      <Image src={src} alt={alt} width={width} height={height} />
-                    </a>
-                    {caption && <figcaption>{caption}</figcaption>}
-                  </figure>
-                ))}
-              </section>
-            )}
             {sequence.length > 1 && (
               <nav className={s.neighbors} aria-label={en ? "Project navigation" : "Navegar entre projetos"}>
                 {previous && (

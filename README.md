@@ -81,7 +81,7 @@ Em `app/content.ts`, edite o perfil, os contatos, a trajetória e as listas de p
 
 Rascunhos também fazem parte do código-fonte. Mantenha dados internos fora do repositório. As fontes de referência são o [LinkedIn](https://br.linkedin.com/in/kaua-librelato-da-costa) e o [GitHub](https://github.com/KauaLibrelato). Refaça o build local após editar os dados se estiver usando `npm start`.
 
-O campo `image` define a capa. Para exibir imagens abaixo do texto, adicione uma lista em `gallery`. Cada item usa `src`, `alt`, `width`, `height` e, se necessário, `caption`. Use somente imagens reais autorizadas. A navegação separa projetos profissionais e pessoais. Em cada categoria, “Anterior” aponta para o item abaixo na lista e “Próximo” para o item acima. Nas extremidades, só aparece a direção disponível.
+As fotos aparecem na linha “Fotos”, logo depois do contexto. O campo `image` define a primeira e a lista `gallery` acrescenta as demais. Cada item usa `src`, `alt`, `width`, `height` e, se necessário, `caption` ou `store`. A página mostra só o botão “Ver fotos”, que abre um carrossel flutuante sobre a página desfocada. As imagens carregam apenas quando ele é aberto. Use somente imagens reais autorizadas. A navegação separa projetos profissionais e pessoais. Em cada categoria, “Anterior” aponta para o item abaixo na lista e “Próximo” para o item acima. Nas extremidades, só aparece a direção disponível.
 
 ## Estrutura
 
@@ -92,6 +92,7 @@ O campo `image` define a capa. Para exibir imagens abaixo do texto, adicione uma
 - `app/globals.css` declara variáveis visuais da KLC, fontes locais e estilos de base.
 - `app/home.tsx` monta a apresentação, os projetos por empresa, a experiência profissional e a formação acadêmica. Em `app/content.ts`, cada grupo profissional define as tecnologias comuns, que podem ser substituídas por projeto.
 - `app/project.tsx` gera os detalhes e os metadados por projeto.
+- `app/photos.tsx` mostra o botão “Ver fotos” e o carrossel.
 - `app/shared.tsx` reúne cabeçalho, Bit e rodapé. `app/navigation.tsx` controla o menu.
 - `app/page.module.css` define os layouts responsivos e os movimentos opcionais.
 - `public/brand/` contém os ativos de marca copiados para o site.

@@ -148,7 +148,7 @@
 }
 .rows > div {
   display: grid;
-  grid-template-columns: 42% 1fr;
+  grid-template-columns: 42% minmax(0, 1fr);
   gap: 6%;
 }
 .collections { margin-top: clamp(2.25rem, 4vw, 4rem); }
@@ -365,10 +365,87 @@
 .category::before { margin-right: 0.8em; vertical-align: middle; }
 .intro h1 { font-size: clamp(2.8rem, 7vw, 6.4rem); overflow-wrap: anywhere; }
 .intro h1 + p { margin-top: 1rem; font-size: clamp(1.25rem, 2.2vw, 2rem); }
-.projectMedia { display: grid; justify-items: center; gap: 0.75rem; margin: 0 0 2.5rem; text-align: center; }
-.projectMedia a { display: inline-block; border-radius: 0.6rem; }
-.projectMedia figcaption { max-width: 38ch; font-size: 0.875rem; line-height: 1.5; color: var(--klc-grafite); }
-.cover { display: block; width: auto; max-width: min(100%, 26rem); height: auto; max-height: min(55svh, 26rem); object-fit: contain; border-radius: 0.6rem; }
+.photosOpen {
+  min-height: 44px;
+  padding: 0.55em 1.1em;
+  border: 0;
+  border-radius: 0.35em;
+  background: var(--klc-laranja);
+  color: var(--klc-marinho);
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.viewer {
+  --photo-height: min(80dvh, 46rem, 74vw / var(--ratio));
+  --photo-width: calc(var(--photo-height) * var(--ratio));
+  position: fixed;
+  width: min(100%, 60rem);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: none;
+  color: var(--klc-marinho);
+}
+.viewer::backdrop { background: #faf4e84d; backdrop-filter: blur(16px); }
+.viewer button { padding: 0; border: 0; color: inherit; cursor: pointer; }
+.viewerClose {
+  position: absolute;
+  z-index: 1;
+  top: -1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--klc-marfim);
+  box-shadow: 0 4px 16px #061d3b33;
+}
+.viewer .viewerClose:hover { background: var(--klc-laranja); }
+.track {
+  position: relative;
+  display: flex;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 1.25rem calc(50% - var(--photo-width) * 0.47) 2.25rem;
+  cursor: grab;
+  user-select: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+}
+.track::-webkit-scrollbar { display: none; }
+.track[data-dragging] { cursor: grabbing; }
+.track li { flex: none; width: var(--photo-width); margin-inline: calc(var(--photo-width) * -0.03); display: grid; justify-items: center; scroll-snap-align: center; }
+.track li[data-current="false"] { opacity: 0.5; scale: 0.82; }
+.track img { display: block; width: auto; height: var(--photo-height); border-radius: 0.9rem; box-shadow: 0 0 0 1px #061d3b1f, 0 10px 28px #061d3b2b; }
+.track p { margin-top: 0.75rem; text-align: center; font-size: 0.95rem; }
+.dots {
+  display: flex;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 0 0.5rem;
+  border-radius: 2rem;
+  background: var(--klc-marfim);
+  box-shadow: 0 4px 16px #061d3b26;
+}
+.dots button { display: grid; place-items: center; width: 32px; height: 36px; background: none; }
+.dots button::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #061d3b4d; }
+.dots button:hover::before { background: var(--klc-marinho); }
+.dots [aria-current="true"]::before { background: var(--klc-laranja); scale: 1.25; }
+.dots button:focus-visible { outline-offset: -4px; }
+.photosNote { margin-top: 0.85rem; font-size: 0.875rem; line-height: 1.5; color: var(--klc-grafite); }
+@media (prefers-reduced-motion: no-preference) {
+  .track { scroll-behavior: smooth; }
+  .track li { transition: opacity 260ms, scale 260ms ease-out; }
+  .viewer[open] { animation: arrive 220ms ease-out; }
+}
 .rows > div { padding-block: 2.25rem; }
 .rows dt { font-size: clamp(1.55rem, 2.7vw, 2.4rem); font-weight: 600; letter-spacing: -0.04em; }
 .rows dd { font-size: clamp(1.125rem, 1.65vw, 1.5rem); line-height: 1.55; }
@@ -500,16 +577,6 @@
   text-wrap: pretty;
 }
 .projectBack { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; }
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  gap: 2rem;
-  margin-block: 1rem 3rem;
-}
-.gallery figure { margin: 0; }
-.gallery a { display: block; }
-.gallery img { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: contain; }
-.gallery figcaption { color: var(--klc-grafite); margin-top: 0.75rem; }
 .neighbors {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

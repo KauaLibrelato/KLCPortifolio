@@ -53,6 +53,9 @@ for (const en of [false, true]) {
       assert.ok(sitemap.some(url => url.href === origin + path));
       assert.ok(project.includes('<html lang="' + lang + '"'));
       assert.ok(project.includes('href="' + home + '#project-' + slug + '"'));
+      const [context, photos, contribution] = (en ? ["Context", "Photos", "My contribution"] : ["Contexto", "Fotos", "Contribuição"])
+        .map(title => project.indexOf("<dt>" + title + "</dt>"));
+      assert.ok(context > 0 && context < photos && photos < contribution, slug + " fotos depois do contexto");
       assert.doesNotMatch(project, /Share project|Compartilhar projeto/);
       for (const [rel, adjacent] of [["prev", slugs[i+1]], ["next", slugs[i-1]]]) {
         const tag = project.match(new RegExp('<a[^>]*rel="' + rel + '"[^>]*>'))?.[0];

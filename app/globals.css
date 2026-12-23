@@ -39,6 +39,8 @@ html {
   background: var(--klc-marinho);
 }
 
+html:has(dialog[open]) { overflow: hidden; }
+
 body {
   overflow-x: clip;
   background: radial-gradient(ellipse at 0 80%, #204a76a6, transparent 40%), var(--klc-marinho);

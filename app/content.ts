@@ -66,7 +66,7 @@ export const education = [
   },
 ];
 
-type ProjectImage = { src: string; alt: string; width: number; height: number; caption?: string; store?: "Google Play" };
+export type ProjectImage = { src: string; alt: string; width: number; height: number; caption?: string; store?: "Google Play" };
 
 type Project = {
   slug: string;
@@ -90,6 +90,12 @@ const personal: Project[] = [
   { slug: "ninho", name: "Ninho", status: "draft" },
 ];
 
+// Capturas extras em public/projetos/, numeradas a partir de 2: slug-2.webp, slug-3.webp…
+const playShots = (slug: string, count: number, width: number, height: number): ProjectImage[] =>
+  Array.from({ length: count }, (_, i) => ({
+    src: `/projetos/${slug}-${i + 2}.webp`, alt: "Captura oficial do aplicativo", width, height, store: "Google Play",
+  }));
+
 const mobileStack = ["React Native", "Expo", "TypeScript"];
 const professional: { id: string; company: string; technologies: string[]; items: Project[] }[] = [
   {
@@ -100,6 +106,7 @@ const professional: { id: string; company: string; technologies: string[]; items
       {
         slug: "picpay-empresas", name: "PicPay Empresas", status: "published",
         image: { src: "/projetos/picpay-empresas.webp", alt: "Captura oficial do aplicativo", width: 506, height: 900, store: "Google Play" },
+        gallery: playShots("picpay-empresas", 3, 506, 900),
         stores: {
           appStore: "https://apps.apple.com/br/app/picpay-empresas-conta-pj/id1208271019",
           googlePlay: "https://play.google.com/store/apps/details?id=com.picpay.business",
@@ -118,6 +125,7 @@ const professional: { id: string; company: string; technologies: string[]; items
       {
         slug: "nddmove", name: "NDDMove", status: "published",
         image: { src: "/projetos/nddmove.webp", alt: "Captura oficial do aplicativo", width: 506, height: 900, store: "Google Play" },
+        gallery: playShots("nddmove", 3, 360, 640),
         stores: {
           googlePlay: "https://play.google.com/store/apps/details?id=com.nddcargo.icomprova",
         },
@@ -136,6 +144,7 @@ const professional: { id: string; company: string; technologies: string[]; items
       {
         slug: "useall-app", name: "Useall App 3.0", status: "published",
         image: { src: "/projetos/useall-app.webp", alt: "Captura oficial do aplicativo", width: 506, height: 900, store: "Google Play" },
+        gallery: playShots("useall-app", 2, 506, 900),
         stores: {
           appStore: "https://apps.apple.com/br/app/useall-app-4-0/id6736486610",
           appStoreVersion: "4.0",
@@ -148,6 +157,7 @@ const professional: { id: string; company: string; technologies: string[]; items
       {
         slug: "izy-vistoriador", name: "iZY Vistoriador", status: "published",
         image: { src: "/projetos/izy-vistoriador.webp", alt: "Captura oficial do aplicativo", width: 415, height: 900, store: "Google Play" },
+        gallery: playShots("izy-vistoriador", 2, 415, 900),
         stores: {
           googlePlay: "https://play.google.com/store/apps/details?id=br.com.useall.izyvistoria",
         },
@@ -165,6 +175,7 @@ const professional: { id: string; company: string; technologies: string[]; items
       {
         slug: "livros-escolares", name: "Livros Escolares", status: "published",
         image: { src: "/projetos/livros-escolares.webp", alt: "Captura oficial do aplicativo", width: 506, height: 900, store: "Google Play" },
+        gallery: playShots("livros-escolares", 3, 506, 900),
         stores: {
           appStore: "https://apps.apple.com/br/app/livros-escolares/id6463234816",
           googlePlay: "https://play.google.com/store/apps/details?id=com.livrosescolares.app",
@@ -177,6 +188,7 @@ const professional: { id: string; company: string; technologies: string[]; items
       {
         slug: "imbraforte-blindados", name: "Imbraforte Blindados", status: "published",
         image: { src: "/projetos/imbraforte-blindados.webp", alt: "Captura oficial do aplicativo", width: 415, height: 900, store: "Google Play" },
+        gallery: playShots("imbraforte-blindados", 2, 416, 900),
         stores: {
           appStore: "https://apps.apple.com/br/app/imbraforte/id6456891981",
           googlePlay: "https://play.google.com/store/apps/details?id=com.adalovelace.dev.imbraforte",
@@ -188,6 +200,7 @@ const professional: { id: string; company: string; technologies: string[]; items
       {
         slug: "jugasa", name: "Jugasa", status: "published",
         image: { src: "/projetos/jugasa.webp", alt: "Captura oficial do aplicativo", width: 414, height: 736, store: "Google Play" },
+        gallery: playShots("jugasa", 2, 414, 736),
         stores: {
           googlePlay: "https://play.google.com/store/apps/details?id=com.jugasa.app",
         },
@@ -198,6 +211,7 @@ const professional: { id: string; company: string; technologies: string[]; items
       {
         slug: "polipet", name: "Polipet", status: "published",
         image: { src: "/projetos/polipet.webp", alt: "Captura oficial do aplicativo", width: 506, height: 900, store: "Google Play" },
+        gallery: playShots("polipet", 3, 506, 900),
         stores: {
           appStore: "https://apps.apple.com/br/app/polipet/id1612660053",
           googlePlay: "https://play.google.com/store/apps/details?id=com.adalovelace.polipet",
@@ -209,6 +223,7 @@ const professional: { id: string; company: string; technologies: string[]; items
       {
         slug: "darwin-saude", name: "Darwin Saúde", status: "published",
         image: { src: "/projetos/darwin-saude.webp", alt: "Captura oficial do aplicativo", width: 506, height: 900, store: "Google Play" },
+        gallery: playShots("darwin-saude", 2, 506, 900),
         stores: {
           appStore: "https://apps.apple.com/br/app/darwin-sa%C3%BAde/id1660809256",
           googlePlay: "https://play.google.com/store/apps/details?id=com.darwinapp.app",
