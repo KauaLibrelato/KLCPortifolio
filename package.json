@@ -12,7 +12,8 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "postbuild": "node -e \"require('fs').copyFileSync('out/en/404/index.html','out/en/404.html')\" && npm test",
-    "test": "node --test tests/portfolio.test.mjs"
+    "test": "node --test tests/portfolio.test.mjs",
+    "prebuild": "npm run lint"
   },
   "dependencies": {
     "next": "16.5.3",

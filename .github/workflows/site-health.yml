@@ -1,0 +1,71 @@
+name: Site health
+
+on:
+  schedule:
+    - cron: "23 11 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-health
+  cancel-in-progress: false
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - run: node scripts/check-production.mjs
+
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Audit public pages
+        run: |
+          mkdir -p reports
+          export CHROME_PATH="$(command -v google-chrome)"
+          for page in home english links project; do
+            case "$page" in
+              home) route="/" ;;
+              english) route="/en/" ;;
+              links) route="/links/" ;;
+              project) route="/projetos/picpay-empresas/" ;;
+            esac
+            npx --yes lighthouse@13.9.1 "https://klc-dev.klcdevv.workers.dev$route" \
+              --chrome-flags="--headless --no-sandbox" \
+              --only-categories=performance,accessibility,best-practices,seo \
+              --output=json --output-path="reports/$page.json" --quiet
+          done
+      - name: Summarize scores
+        if: always()
+        run: |
+          node --input-type=module <<'NODE'
+          import { readdirSync, readFileSync, appendFileSync } from "node:fs";
+          const lines = ["## Lighthouse (mobile)", "", "| Page | Performance | Accessibility | Best practices | SEO |", "|---|---:|---:|---:|---:|"];
+          for (const file of readdirSync("reports").filter(name => name.endsWith(".json"))) {
+            const { categories } = JSON.parse(readFileSync("reports/" + file));
+            const scores = ["performance", "accessibility", "best-practices", "seo"].map(key => Math.round(categories[key].score * 100));
+            lines.push("| " + file.replace(".json", "") + " | " + scores.join(" | ") + " |");
+          }
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+          NODE
+      - name: Save audit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: reports/
+          retention-days: 30
+          if-no-files-found: warn

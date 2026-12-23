@@ -1,0 +1,39 @@
+name: Quality checks
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Lint, build and run portfolio tests
+        run: npm run build
+      - run: npm run typecheck
+      - name: Save static preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: klc-static-preview
+          path: out/
+          retention-days: 7
+          if-no-files-found: error
