@@ -112,9 +112,31 @@ const personal: Project[] = [
     contribution: "Criei e desenvolvi o Ninho, do painel ao banco de dados. A lista pública mostra só os itens que os donos escolhem publicar, sem preços nem contatos, e cada pessoa da casa tem seu nível de acesso. O financeiro conversa com a lista: registrar uma compra marca o item como comprado, e cancelar a última compra devolve o item para os pendentes.",
     technologies: ["React", "TypeScript", "Next.js", "Vite", "Supabase"],
   },
+  {
+    slug: "apera", name: "Apera", status: "published",
+    image: { src: "/projetos/apera-1.webp", alt: "Página inicial do Apera, com cartões de preço e variação de ações", altEn: "Apera home page, with cards showing stock prices and changes", width: 1440, height: 875 },
+    gallery: [
+      { src: "/projetos/apera-2.webp", alt: "Tela de cadastro do Apera, com nome, e-mail, senha e confirmação de senha", altEn: "Apera sign-up screen, with name, email, password and password confirmation", width: 1440, height: 875 },
+    ],
+    summary: "Acompanhamento de investimentos.",
+    context: "O Apera mostra cotações de ações e permite registrar uma carteira de investimentos. Foi um trabalho de faculdade feito em grupo em 2023, com Jean Nesi e outros colegas.",
+    contribution: "Criei a primeira versão das telas de cadastro e de dados pessoais e trabalhei no tema visual do sistema. Depois, fiz a tela de ativos favoritos e a conectei ao backend.",
+    technologies: ["React", "TypeScript", "Vite", "Styled Components"],
+  },
+  {
+    slug: "estuda-ai", name: "EstudaAi", status: "published",
+    image: { src: "/projetos/estuda-ai-1.webp", alt: "Quadro de estudos do EstudaAi com as colunas A fazer, Estudando, Revisar e Concluído, com dados de exemplo", altEn: "EstudaAi study board with to-do, studying, review and done columns, using sample data", width: 1440, height: 875 },
+    gallery: [
+      { src: "/projetos/estuda-ai-2.webp", alt: "Janela para criar um card de estudo com título, descrição, dia, tempo e status", altEn: "Dialog for creating a study card with title, description, day, time and status", width: 1440, height: 875 },
+      { src: "/projetos/estuda-ai-3.webp", alt: "Página inicial do EstudaAi com a prévia de um plano de estudos", altEn: "EstudaAi home page with a preview of a study plan", width: 1440, height: 875 },
+    ],
+    summary: "Quadros para organizar os estudos.",
+    context: "O EstudaAi transforma a preparação para uma prova em um quadro visual. O estudante divide o conteúdo em cards, arrasta cada um conforme avança e acompanha o progresso até a data da avaliação. O projeto começou como um trabalho de faculdade.",
+    contribution: "Na versão da faculdade, Jean Nesi e eu ficamos com o front-end. Depois da entrega, continuei o projeto: refiz as telas em Next.js, adicionei login e banco de dados com Supabase e integrei pagamentos com a AbacatePay em ambiente de testes.",
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "AbacatePay"],
+  },
   { slug: "casa-fratoni", name: "Casa Fratoni", status: "draft" },
   { slug: "boteco-do-centro", name: "Boteco do Centro", status: "draft" },
-  { slug: "estuda-ai", name: "EstudaAi", status: "draft" },
 ];
 
 // Capturas extras em public/projetos/, numeradas a partir de 2: slug-2.webp, slug-3.webp…

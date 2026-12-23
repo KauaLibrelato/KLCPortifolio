@@ -43,6 +43,16 @@ export const courses: Record<string, { course: string; period: string; status: s
 };
 
 export const projects: Record<string, Pick<PortfolioProject, "summary" | "context" | "contribution" | "result">> = {
+  "estuda-ai": {
+    summary: "Boards for organizing your studies.",
+    context: "EstudaAi turns exam preparation into a visual board. Students split the material into cards, drag each one along as they advance and track their progress up to the exam date. It started as a university project.",
+    contribution: "In the university version, Jean Nesi and I handled the front end. After it was delivered, I kept working on the project: I rebuilt the screens in Next.js, added sign-in and a database with Supabase, and integrated AbacatePay payments in a test environment.",
+  },
+  apera: {
+    summary: "Investment tracking.",
+    context: "Apera shows stock prices and lets users keep an investment portfolio. It was a university group project built in 2023 with Jean Nesi and other classmates.",
+    contribution: "I built the first version of the sign-up and personal details screens and worked on the app’s visual theme. Later, I built the favorite assets screen and connected it to the backend.",
+  },
   ninho: {
     summary: "A shopping and gift list for the home.",
     context: "Ninho (“Nest”) keeps track of what a home still needs, what has been bought and the gifts received. The people who live there follow items, spending and installments in a private dashboard. Friends and family get a link to the public list and can choose what to give.",
