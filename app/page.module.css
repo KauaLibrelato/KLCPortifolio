@@ -391,6 +391,9 @@
   background: none;
   color: var(--klc-marinho);
 }
+/* Fotos deitadas, como as de sites, ocupam a largura da tela. */
+.viewer[data-wide] { --photo-height: min(76dvh, 52rem, 76vw / var(--ratio)); width: 100%; }
+.viewer[data-wide] .viewerClose { top: -2.5rem; }
 .viewer::backdrop { background: #faf4e84d; backdrop-filter: blur(16px); }
 .viewer button { padding: 0; border: 0; color: inherit; cursor: pointer; }
 .viewerClose {
@@ -703,4 +706,11 @@
 @media (max-width: 700px) {
   .company[open] h3 { transform: none; }
   .dots button { width: 40px; height: 44px; }
+  .viewer[data-wide] { --photo-height: min(76dvh, 90vw / var(--ratio)); }
+  .viewer[data-wide] .track { mask-image: none; }
+}
+/* Celular deitado: a foto diminui e o X fica ao lado dela. */
+@media (max-height: 500px) {
+  .viewer[data-wide] { --photo-height: min(66dvh, 70vw / var(--ratio)); }
+  .viewer[data-wide] .viewerClose { top: 0.5rem; }
 }

@@ -70,7 +70,7 @@ export default function Photos({ name, photos, en }: { name: string; photos: Pro
             : `${several ? "Capturas oficiais" : "Captura oficial"} da ${store}. A versão exibida pode ser posterior à minha atuação.`}
         </p>
       )}
-      <dialog ref={dialog} className={s.viewer} style={{ "--ratio": photos[0].width / photos[0].height } as CSSProperties} aria-label={en ? `${name} photos` : `Fotos de ${name}`}
+      <dialog ref={dialog} className={s.viewer} data-wide={photos[0].width > photos[0].height || undefined} style={{ "--ratio": photos[0].width / photos[0].height } as CSSProperties} aria-label={en ? `${name} photos` : `Fotos de ${name}`}
         onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close(); }}
         onKeyDown={event => {
           if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;

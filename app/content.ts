@@ -86,11 +86,11 @@ type Project = {
 const personal: Project[] = [
   {
     slug: "quebra-ou-escala", name: "Quebra ou Escala", status: "published",
-    image: { src: "/projetos/quebra-ou-escala.webp", alt: "Rodada do Quebra ou Escala com duas decisões e os indicadores da startup", altEn: "A Quebra ou Escala round with two decisions and the startup’s metrics", width: 585, height: 1140 },
+    image: { src: "/projetos/quebra-ou-escala-web-1.webp", alt: "Rodada do Quebra ou Escala com duas decisões e os indicadores da startup", altEn: "A Quebra ou Escala round with two decisions and the startup’s metrics", width: 1440, height: 875 },
     gallery: [
-      { src: "/projetos/quebra-ou-escala-2.webp", alt: "Evento de risco alto sobre uma credencial vazada", altEn: "High-risk event about a leaked credential", width: 585, height: 1140 },
-      { src: "/projetos/quebra-ou-escala-3.webp", alt: "Proposta de aquisição da startup, com opções para aceitar ou recusar", altEn: "Acquisition offer for the startup, with options to accept or decline", width: 585, height: 1140 },
-      { src: "/projetos/quebra-ou-escala-4.webp", alt: "Resultado final Negócio indie de verdade e os momentos marcantes da partida", altEn: "Final result, a true indie business, with the key moments of the run", width: 585, height: 1140 },
+      { src: "/projetos/quebra-ou-escala-web-2.webp", alt: "Resultado de uma decisão, com o fechamento do mês da startup", altEn: "Outcome of a decision, with the startup’s monthly books", width: 1440, height: 875 },
+      { src: "/projetos/quebra-ou-escala-web-3.webp", alt: "Evento de risco alto sobre um investidor que financiou um concorrente", altEn: "High-risk event about an investor who funded a competitor", width: 1440, height: 875 },
+      { src: "/projetos/quebra-ou-escala-web-4.webp", alt: "Resultado final Empresa sustentável e os momentos marcantes da partida", altEn: "Final result, a sustainable business, with the key moments of the run", width: 1440, height: 875 },
     ],
     site: { url: "https://quebra-ou-escala.vercel.app/", label: "Jogar no navegador", labelEn: "Play in the browser (in Portuguese)" },
     summary: "Jogo sobre administrar uma startup.",
