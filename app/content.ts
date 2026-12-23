@@ -96,7 +96,7 @@ const professional: { id: string; company: string; technologies: string[]; sourc
   {
     id: "picpay",
     company: picpay,
-    technologies: ["Kotlin", "Java"],
+    technologies: ["Kotlin", "Java", "PHP", "SQL", "NoSQL"],
     items: [
       {
         slug: "picpay-empresas", name: "PicPay Empresas", status: "published",
@@ -124,7 +124,7 @@ const professional: { id: string; company: string; technologies: string[]; sourc
         summary: "Gestão de rotas e comprovação de entregas, inclusive offline.",
         context: "O aplicativo reúne o acompanhamento de viagens em tempo real, a gestão de rotas e a confirmação digital das entregas.",
         contribution: "Implementei, junto com a equipe, o registro offline de canhotos para comprovar entregas. Trabalhei no armazenamento local e nos serviços que enviavam os registros ao backend quando a conexão voltava. Também fiz ajustes visuais, refatorei partes do app e implementei o fluxo de CI/CD para gerar APKs de teste e builds destinados à loja.",
-        technologies: [...mobileStack, "APIs REST"],
+        technologies: [...mobileStack, "Jest", "APIs REST"],
       },
     ],
   },
