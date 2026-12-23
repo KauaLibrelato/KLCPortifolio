@@ -1,6 +1,14 @@
-# Site KLC
+# KLC · Kauã Librelato
 
-Portfólio de Kauã Librelato. O Next.js gera a home e os detalhes dos projetos em HTML estático. A navegação e o retrato usam componentes de cliente. Projetos e experiências usam painéis nativos expansíveis por empresa.
+Portfólio de engenharia de software com meus projetos, experiência profissional e formação acadêmica.
+
+[![Acessar portfólio](https://img.shields.io/badge/KLC-Acessar%20portf%C3%B3lio-FF821F?style=for-the-badge&labelColor=061D3B)](https://klc-dev.klcdevv.workers.dev/)
+
+[Projetos](https://klc-dev.klcdevv.workers.dev/#projetos) · [Experiência](https://klc-dev.klcdevv.workers.dev/#trajetoria) · [Formação](https://klc-dev.klcdevv.workers.dev/#formacao) · [Contato](https://klc-dev.klcdevv.workers.dev/#contato)
+
+## Como o site funciona
+
+O Next.js gera a home e as páginas de projeto em HTML estático com React e TypeScript. O Cloudflare Workers serve os arquivos. A navegação e o retrato usam componentes de cliente, e as animações em CSS respeitam a preferência por movimento reduzido.
 
 ## Requisitos
 
