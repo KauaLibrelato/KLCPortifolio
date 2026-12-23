@@ -1,49 +1,85 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@font-face {
+  font-family: "Geist KLC";
+  src: url("/fonts/geist-variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@font-face {
+  font-family: "Geist Mono KLC";
+  src: url("/fonts/geist-mono-variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Pixel KLC";
+  src: url("/fonts/geist-pixel-square.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --klc-marinho: #061d3b;
+  --klc-marfim: #faf4e8;
+  --klc-laranja: #ff821f;
+  --klc-ardosia: #1d3557;
+  --klc-nevoa: #afc4db;
+  --klc-grafite: #465c75;
+  --klc-cobre: #aa4009;
+  --font-klc-sans: "Geist KLC";
+  --font-klc-mono: "Geist Mono KLC";
+  --font-klc-pixel: "Geist Pixel KLC";
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
+  --header-height: clamp(4rem, 6vw, 5rem);
+  scroll-padding-top: var(--header-height);
   min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--klc-marinho);
+}
+
+body {
+  overflow-x: clip;
+  background: radial-gradient(ellipse at 0 80%, #204a76a6, transparent 40%), var(--klc-marinho);
+  color: var(--klc-marfim);
+  min-height: 100vh;
+  margin: 0;
+  font-family: var(--font-klc-sans), sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
+h1, h2, h3, p, ul, ol, dl, dd {
   margin: 0;
+  padding: 0;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+h1, h2, h3 {
+  letter-spacing: -0.045em;
+  line-height: 1.06;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+h2 { font-size: clamp(2.5rem, 5.25vw, 4.75rem); }
+h3 { font-size: clamp(1.55rem, 2.65vw, 2.375rem); }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 0.22em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+::selection {
+  color: var(--klc-marinho);
+  background: var(--klc-laranja);
 }
