@@ -384,10 +384,10 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .bit {
-    animation: bitFloat 4.4s ease-in-out;
+    animation: bitFloat 4.4s ease-in-out both;
     transition: scale 260ms ease-out, rotate 260ms ease-out;
   }
-  .return .bit { animation: none; }
+  .return .bit { animation-play-state: paused; }
   .return:is(:hover, :focus-visible) .bit { scale: 1.05; rotate: -2deg; }
   .backTop { transition: opacity 180ms, transform 220ms, visibility 180ms; }
   .backTop[data-visible="false"] { transform: translateY(10px); }
