@@ -28,16 +28,16 @@ npm run build
 
 `npm start` serve a pasta `out/` em http://127.0.0.1:4173 após o build. Essa prévia local usa Python 3. O desenvolvimento e o deploy precisam apenas de Node e npm.
 
-## Cloudflare Pages
+## Cloudflare Workers
 
-Conecte o repositório pelo GitHub e selecione o preset **Next.js (Static HTML Export)**.
+O projeto `klc-dev` usa Workers com arquivos estáticos. O `wrangler.jsonc` aponta para a exportação em `out/` e configura a página 404. A publicação dispensa o adaptador OpenNext.
 
 | Campo | Valor |
 | --- | --- |
 | Branch de produção | `main` |
 | Diretório raiz | Deixar em branco |
 | Comando de build | `npm run build` |
-| Diretório de saída | `out` |
+| Comando de deploy | `npx wrangler deploy` |
 | Variáveis de ambiente | Nenhuma |
 
 O arquivo `.nvmrc` seleciona o Node 24. A Cloudflare gera a pasta `out/` a cada build. Essa pasta fica fora do Git. Com os deploys automáticos ativados, cada push na branch de produção atualiza o site.
