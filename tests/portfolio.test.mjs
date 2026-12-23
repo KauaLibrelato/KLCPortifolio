@@ -1,0 +1,59 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const read = path => readFileSync("out/" + path, "utf8");
+const html = path => read(path + "index.html");
+const sitemap = [...read("sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g)].map(match => new URL(match[1]));
+const origin = sitemap[0].origin;
+const slugs = [
+  "picpay-empresas", "nddmove", "useall-app", "izy-vistoriador",
+  "livros-escolares", "imbraforte-blindados", "jugasa", "polipet", "darwin-saude",
+];
+
+test("Sitemap, idiomas, links internos e imagens", () => {
+  assert.equal(new Set(sitemap.map(url => url.href)).size, sitemap.length);
+  for (const { href, pathname } of sitemap) {
+    const page = html(pathname);
+    assert.ok(page.includes('rel="canonical" href="' + href + '"'), pathname);
+    assert.ok(page.includes('hrefLang="en"') && page.includes('hrefLang="pt-BR"'));
+    assert.ok(!page.includes('undefined</'));
+    for (const [, link] of page.matchAll(/<a [^>]*?href="([/#][^"]*)"/g)) {
+      const target = new URL(link, href);
+      const destination = html(target.pathname);
+      if (target.hash) assert.ok(destination.includes('id="' + target.hash.slice(1) + '"'), link);
+    }
+    for (const [, src] of page.matchAll(/<img [^>]*?src="(\/[^"]+)"/g)) {
+      assert.ok(read(src).length, src);
+    }
+  }
+});
+
+for (const en of [false, true]) {
+  const home = en ? "/en/" : "/";
+  const root = en ? "/en/projects/" : "/projetos/";
+  const lang = en ? "en" : "pt-BR";
+  test(lang + " · página de links e erro 404", () => {
+    const hub = html(home + "links/");
+    assert.ok(hub.includes('href="' + home + '#projetos"'));
+    for (const name of ["GitHub", "LinkedIn", "Instagram", "X"]) assert.ok(hub.includes(">" + name + "<"));
+    assert.ok(read(home + "404.html").includes(en ? "Page not found" : "Página não encontrada"));
+  });
+  test(lang + " · ordem, retorno e limites da navegação profissional", () => {
+    const page = html(home);
+    const listed = [...page.matchAll(/<li id="project-([^"]+)"/g)].map(m => m[1]);
+    assert.deepEqual(listed.filter(slug => slugs.includes(slug)), slugs);
+    for (const [i, slug] of slugs.entries()) {
+      const path = root + slug + "/";
+      const project = html(path);
+      assert.ok(sitemap.some(url => url.href === origin + path));
+      assert.ok(project.includes('<html lang="' + lang + '"'));
+      assert.ok(project.includes('href="' + home + '#project-' + slug + '"'));
+      assert.ok(project.includes(en ? "Share project" : "Compartilhar projeto"));
+      for (const [rel, adjacent] of [["prev", slugs[i+1]], ["next", slugs[i-1]]]) {
+        const tag = project.match(new RegExp('<a[^>]*rel="' + rel + '"[^>]*>'))?.[0];
+        assert.equal(tag?.match(/href="([^"]+)"/)?.[1], adjacent && root + adjacent + "/", slug + " " + rel);
+      }
+    }
+  });
+}

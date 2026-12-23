@@ -10,7 +10,9 @@
     "build": "next build",
     "start": "python3 -m http.server 4173 --bind 127.0.0.1 --directory out",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "postbuild": "node -e \"require('fs').copyFileSync('out/en/404/index.html','out/en/404.html')\" && npm test",
+    "test": "node --test tests/portfolio.test.mjs"
   },
   "dependencies": {
     "next": "16.5.3",

@@ -1,3 +1,5 @@
+import { courses, jobs, englishProfile, projects } from "./english";
+import { paths } from "./paths";
 import Portrait from "./portrait";
 import Link from "next/link";
 import { companies, education, experience, personalProjects, profile, type PortfolioProject } from "./content";
@@ -5,21 +7,24 @@ import { Bit, Footer, Header } from "./shared";
 import { fullName, pageMetadata, person } from "./seo";
 import s from "./page.module.css";
 
-export const metadata = pageMetadata(
-  "/",
-  `${fullName} | ${profile.role} · KLC`,
-  `Conheça os projetos de desenvolvimento mobile e backend de ${fullName}, sua experiência profissional e formação acadêmica.`,
-);
+export function homeMetadata(en: boolean) {
+  return pageMetadata(
+    "/",
+    `${fullName} | ${en ? englishProfile.role : profile.role} · KLC`,
+    en ? `Explore ${fullName}’s mobile and backend projects, work experience and education.` : `Conheça os projetos de desenvolvimento mobile e backend de ${fullName}, sua experiência profissional e formação acadêmica.`,
+    en,
+  );
+}
 
-function ProjectList({ items }: { items: PortfolioProject[] }) {
+function ProjectList({ items, en }: { en: boolean; items: PortfolioProject[] }) {
   if (!items.length) return null;
   return (
     <ul className={s.list}>
       {items.map(project => (
-        <li key={project.slug}>
+        <li id={"project-" + project.slug} key={project.slug}>
           {project.status === "published" ? (
-            <Link href={"/projetos/" + project.slug} prefetch={false}>
-              <span>{project.name}{project.summary && <small>{project.summary}</small>}</span>
+            <Link href={paths(en).project(project.slug)} prefetch={false}>
+              <span>{project.name}{project.summary && <small>{en ? projects[project.slug]?.summary : project.summary}</small>}</span>
               <span aria-hidden="true">→</span>
             </Link>
           ) : <div>{project.name}</div>}
@@ -29,60 +34,67 @@ function ProjectList({ items }: { items: PortfolioProject[] }) {
   );
 }
 
-export default function Home() {
+export default function Home({ en }: { en: boolean }) {
+  const bio = en ? englishProfile : profile;
+  const work = experience.map(item => en ? {
+    ...item,
+    description: jobs[item.company].description,
+    roles: item.roles.map((role, i) => ({ ...role, period: jobs[item.company].periods[i] })),
+  } : item);
+  const studies = education.map(item => en ? { ...item, ...courses[item.institution] } : item);
   return (
     <>
       <script type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
-      <Header />
+        dangerouslySetInnerHTML={{ __html: JSON.stringify({ ...person, jobTitle: bio.role, url: new URL(paths(en).home, person.url) }).replace(/</g, "\\u003c") }} />
+      <Header en={en} />
       <main id="conteudo" tabIndex={-1}>
         <div className={s.wrap + " " + s.hero}>
           <div>
             <p className={s.handle}>{profile.handle}</p>
             <h1>{profile.first}<br />{profile.last}</h1>
-            <p className={s.role}>{profile.role}</p>
-            <p className={s.bio}>{profile.introduction}</p>
-            <a className={s.cta} href="#projetos">Ver projetos <span aria-hidden="true">↓</span></a>
+            <p className={s.role}>{bio.role}</p>
+            <p className={s.bio}>{bio.introduction}</p>
+            <a className={s.cta} href="#projetos">{en ? "View projects" : "Ver projetos"} <span aria-hidden="true">↓</span></a>
           </div>
           <Portrait />
           <Bit />
         </div>
         <section id="projetos" className={s.paper}>
           <div className={s.wrap}>
-            <h2>{personalProjects.length ? "Projetos" : "Projetos profissionais"}</h2>
+            <h2>{personalProjects.length ? (en ? "Projects" : "Projetos") : (en ? "Professional projects" : "Projetos profissionais")}</h2>
             <div className={s.collections}>
-              {personalProjects.length > 0 && <div className={s.filters} role="group" aria-label="Categoria de projetos">
+              {personalProjects.length > 0 && <div className={s.filters} role="group" aria-label={en ? "Project category" : "Categoria de projetos"}>
                 <label>
                   <input type="radio" name="categoria" value="profissionais" defaultChecked />
-                  Profissionais
+                  {en ? "Professional" : "Profissionais"}
                 </label>
                 <label>
                   <input type="radio" name="categoria" value="pessoais" />
-                  Pessoais
+                  {en ? "Personal" : "Pessoais"}
                 </label>
               </div>}
               <div className={s.professional}>
-                {companies.map(({ company, projects }, index) => (
-                  <details className={s.company} key={company} open={index === 0}>
+                {companies.map(({ id, company, projects }, index) => (
+                  <details className={s.company} id={"company-" + id} key={company} open={index === 0}>
                     <summary>
                       <h3>{company}</h3>
-                      <span>{projects.length} {projects.length === 1 ? "projeto" : "projetos"}</span>
+                      <span>{projects.length} {en ? "project" : "projeto"}{projects.length !== 1 && "s"}</span>
                     </summary>
-                    <ProjectList items={projects} />
+                    <ProjectList en={en} items={projects} />
                   </details>
                 ))}
               </div>
               <div className={s.personal}>
-                <ProjectList items={personalProjects} />
+                <ProjectList en={en} items={personalProjects} />
               </div>
             </div>
           </div>
         </section>
         <section id="trajetoria" className={s.resume}>
           <div className={s.wrap + " " + s.history}>
-            <h2>Experiência profissional</h2>
+            <h2>{en ? "Work experience" : "Experiência profissional"}</h2>
             <ol>
-              {experience.map(({ company, roles, description }, index) => (
+              {work.map(({ company, roles, description }, index) => (
                 <li key={company}>
                   <details className={s.job} open={index === 0}>
                     <summary>
@@ -108,9 +120,9 @@ export default function Home() {
         </section>
         <section id="formacao" className={s.paper}>
           <div className={s.wrap}>
-            <h2>Formação acadêmica</h2>
+            <h2>{en ? "Education" : "Formação acadêmica"}</h2>
             <ol className={s.studies}>
-              {education.map(({ institution, course, period, status }) => (
+              {studies.map(({ institution, course, period, status }) => (
                 <li key={institution}>
                   <div>
                     <strong>{institution}</strong>
@@ -126,7 +138,7 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <Footer />
+      <Footer en={en} />
     </>
   );
 }

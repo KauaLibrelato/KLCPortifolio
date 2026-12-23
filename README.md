@@ -52,6 +52,14 @@ O arquivo `.nvmrc` seleciona o Node 24. A Cloudflare gera a pasta `out/` a cada 
 
 As páginas são exportadas como HTML estático, com um `index.html` por rota. O site não usa o serviço de otimização de imagens do Next.js. Para novas capas, exporte imagens otimizadas antes de adicioná-las a `public/`, preferencialmente em WebP.
 
+## Idiomas e navegação
+
+O português fica em `/`, `/links/` e `/projetos/[slug]/`. O inglês fica em `/en/`, `/en/links/` e `/en/projects/[slug]/`. O seletor de idioma preserva o projeto. Na home, `#company-ada` abre a empresa e `#project-jugasa` posiciona o foco no projeto. O identificador da empresa deve ser estável.
+
+Mantenha as traduções em `app/english.ts` alinhadas ao conteúdo de `app/content.ts`. As duas versões compartilham dados, links e ordem. A capa social em inglês fica em `public/klc-social-en.png`.
+
+O Next.js usa dois layouts raiz e o recurso experimental `globalNotFound` para a 404 padrão. O pós-build copia a página de erro em inglês para `out/en/404.html` e executa `npm test`. Os testes verificam os links internos, o sitemap, os idiomas, a sequência de projetos e as páginas de erro. Ao mudar a sequência profissional, revise a lista esperada em `tests/portfolio.test.mjs`.
+
 ## Editar o conteúdo
 
 Em `app/content.ts`, edite o perfil, os contatos, a trajetória e as listas de projetos. Use um slug único por projeto. O estado controla o que aparece no site.
@@ -67,12 +75,12 @@ O campo `image` define a capa. Para exibir imagens abaixo do texto, adicione uma
 ## Estrutura
 
 - `app/seo.ts` centraliza o endereço de produção, as prévias de compartilhamento e os dados públicos do perfil. Atualize `siteUrl` ao trocar de domínio. A capa de 1200 × 630 está em `public/klc-social.png`.
-- `app/sitemap.ts` inclui a home e os projetos publicados. `app/robots.ts` aponta para esse mapa.
+- `app/sitemap.ts` inclui as homes, páginas de links e projetos publicados nos dois idiomas. `app/robots.ts` aponta para esse mapa.
 - `public/_headers` define as regras de cache e os cabeçalhos de segurança dos arquivos estáticos no Workers.
-- `app/layout.tsx` define o layout raiz e os metadados gerais.
+- `app/document.tsx` define o layout raiz e os metadados gerais.
 - `app/globals.css` declara variáveis visuais da KLC, fontes locais e estilos de base.
-- `app/page.tsx` monta a apresentação, os projetos por empresa, a experiência profissional e a formação acadêmica. Em `app/content.ts`, cada grupo profissional define as tecnologias comuns, que podem ser substituídas por projeto.
-- `app/projetos/[slug]/page.tsx` gera os detalhes e os metadados por projeto.
+- `app/home.tsx` monta a apresentação, os projetos por empresa, a experiência profissional e a formação acadêmica. Em `app/content.ts`, cada grupo profissional define as tecnologias comuns, que podem ser substituídas por projeto.
+- `app/project.tsx` gera os detalhes e os metadados por projeto.
 - `app/shared.tsx` reúne cabeçalho, Bit e rodapé. `app/navigation.tsx` controla o menu.
 - `app/page.module.css` define os layouts responsivos e os movimentos opcionais.
 - `public/brand/` contém os ativos de marca copiados para o site.

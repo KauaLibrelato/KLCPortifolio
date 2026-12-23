@@ -2,7 +2,7 @@ export const profile = {
   first: "Kauã",
   last: "Librelato",
   role: "Engenheiro de software",
-  introduction: "Desenvolvo aplicativos e serviços de backend. Hoje, trabalho com login e gestão de acessos no PicPay Empresas.",
+  introduction: "No NDDMove, desenvolvi recursos que funcionam sem internet. Hoje, trabalho no backend de login e gestão de acessos do PicPay Empresas.",
   handle: "@klc_dev",
 };
 
@@ -91,8 +91,9 @@ const personal: Project[] = [
 ];
 
 const mobileStack = ["React Native", "Expo", "TypeScript"];
-const professional: { company: string; technologies: string[]; source?: string; items: Project[] }[] = [
+const professional: { id: string; company: string; technologies: string[]; source?: string; items: Project[] }[] = [
   {
+    id: "picpay",
     company: picpay,
     technologies: ["Kotlin", "Java"],
     items: [
@@ -105,6 +106,7 @@ const professional: { company: string; technologies: string[]; source?: string; 
     ],
   },
   {
+    id: "ndd",
     company: ndd,
     source: contacts.LinkedIn,
     technologies: mobileStack,
@@ -118,6 +120,7 @@ const professional: { company: string; technologies: string[]; source?: string; 
     ],
   },
   {
+    id: "useall",
     company: useall,
     source: contacts.LinkedIn,
     technologies: ["React Native", "JavaScript"],
@@ -137,6 +140,7 @@ const professional: { company: string; technologies: string[]; source?: string; 
     ],
   },
   {
+    id: "ada",
     company: ada,
     source: contacts.LinkedIn,
     technologies: mobileStack,
@@ -173,7 +177,8 @@ const professional: { company: string; technologies: string[]; source?: string; 
 export type PortfolioProject = Project & { company?: string };
 
 export const personalProjects = personal.filter(project => project.status !== "draft");
-export const companies = professional.map(({ company, technologies, source, items }) => ({
+export const companies = professional.map(({ id, company, technologies, source, items }) => ({
+  id,
   company,
   projects: items
     .filter(project => project.status !== "draft")

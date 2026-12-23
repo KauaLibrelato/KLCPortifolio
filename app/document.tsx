@@ -15,9 +15,9 @@ export const metadata: Metadata = {
   applicationName: "KLC",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function Document({ children, en = false }: { children: React.ReactNode; en?: boolean }) {
   return (
-    <html lang="pt-BR" className={geist.variable} data-scroll-behavior="smooth">
+    <html lang={en ? "en" : "pt-BR"} className={geist.variable} data-scroll-behavior="smooth">
       <body id="inicio">
         {children}
         {process.env.NODE_ENV === "production" && (
