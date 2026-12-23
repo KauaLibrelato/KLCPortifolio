@@ -119,9 +119,9 @@ const personal: Project[] = [
       { src: "/projetos/apera-2.webp", alt: "Tela de cadastro do Apera, com nome, e-mail, senha e confirmação de senha", altEn: "Apera sign-up screen, with name, email, password and password confirmation", width: 1440, height: 875 },
     ],
     summary: "Acompanhamento de investimentos.",
-    context: "O Apera mostra cotações de ações e permite registrar uma carteira de investimentos. Foi um trabalho de faculdade feito em grupo em 2023, com Jean Nesi e outros colegas.",
-    contribution: "Criei a primeira versão das telas de cadastro e de dados pessoais e trabalhei no tema visual do sistema. Depois, fiz a tela de ativos favoritos e a conectei ao backend.",
-    technologies: ["React", "TypeScript", "Vite", "Styled Components"],
+    context: "O Apera mostra cotações de ações e permite registrar uma carteira de investimentos. Foi um trabalho de faculdade de 2023. Fiz a interface e o backend em grupo, com Jean Nesi e outros colegas.",
+    contribution: "Na interface, criei a primeira versão das telas de cadastro e de dados pessoais, trabalhei no tema visual e fiz a tela de ativos favoritos. No backend em Java, participei da modelagem dos dados, fiz a edição e a exclusão de pessoas e empresas e melhorei a parte de ativos favoritos.",
+    technologies: ["React", "TypeScript", "Vite", "Styled Components", "Java", "Spring Boot", "PostgreSQL"],
   },
   {
     slug: "estuda-ai", name: "EstudaAi", status: "published",

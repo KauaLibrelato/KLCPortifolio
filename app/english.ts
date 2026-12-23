@@ -60,8 +60,8 @@ export const projects: Record<string, Pick<PortfolioProject, "summary" | "contex
   },
   apera: {
     summary: "Investment tracking.",
-    context: "Apera shows stock prices and lets users keep an investment portfolio. It was a university group project built in 2023 with Jean Nesi and other classmates.",
-    contribution: "I built the first version of the sign-up and personal details screens and worked on the app’s visual theme. Later, I built the favorite assets screen and connected it to the backend.",
+    context: "Apera shows stock prices and lets users keep an investment portfolio. It was a university project from 2023. I built the interface and the backend in a group with Jean Nesi and other classmates.",
+    contribution: "On the interface, I built the first version of the sign-up and personal details screens, worked on the visual theme and built the favorite assets screen. On the Java backend, I helped model the data, built the editing and deletion of people and companies, and improved the favorite assets feature.",
   },
   ninho: {
     summary: "A shopping and gift list for the home.",

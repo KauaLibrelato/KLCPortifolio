@@ -5,6 +5,11 @@ import Image from "next/image";
 import type { ProjectImage } from "./content";
 import s from "./page.module.css";
 
+// O navegador abre e fecha o carrossel sozinho, mesmo se o clique vier antes do JavaScript.
+// Navegadores sem suporte a `command` usam o onClick.
+const opens = { command: "show-modal", commandfor: "fotos" };
+const closes = { command: "close", commandfor: "fotos" };
+
 export default function Photos({ name, photos, en }: { name: string; photos: ProjectImage[]; en: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const track = useRef<HTMLUListElement>(null);
@@ -57,7 +62,7 @@ export default function Photos({ name, photos, en }: { name: string; photos: Pro
 
   return (
     <>
-      <button type="button" className={s.photosOpen} aria-haspopup="dialog"
+      <button type="button" className={s.photosOpen} aria-haspopup="dialog" {...opens}
         onClick={() => {
           dialog.current?.showModal();
           go(0, "instant");
@@ -70,14 +75,14 @@ export default function Photos({ name, photos, en }: { name: string; photos: Pro
             : `${several ? "Capturas oficiais" : "Captura oficial"} da ${store}. A versão exibida pode ser posterior à minha atuação.`}
         </p>
       )}
-      <dialog ref={dialog} className={s.viewer} data-wide={photos[0].width > photos[0].height || undefined} style={{ "--ratio": photos[0].width / photos[0].height } as CSSProperties} aria-label={en ? `${name} photos` : `Fotos de ${name}`}
+      <dialog ref={dialog} id="fotos" className={s.viewer} data-wide={photos[0].width > photos[0].height || undefined} style={{ "--ratio": photos[0].width / photos[0].height } as CSSProperties} aria-label={en ? `${name} photos` : `Fotos de ${name}`}
         onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close(); }}
         onKeyDown={event => {
           if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
           event.preventDefault();
           go(index + (event.key === "ArrowLeft" ? -1 : 1));
         }}>
-        <button type="button" className={s.viewerClose} aria-label={en ? "Close" : "Fechar"} onClick={() => dialog.current?.close()}>
+        <button type="button" className={s.viewerClose} aria-label={en ? "Close" : "Fechar"} {...closes} onClick={() => dialog.current?.close()}>
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" /></svg>
         </button>
         <ul ref={track} className={s.track}
