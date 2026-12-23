@@ -66,7 +66,7 @@ export const education = [
   },
 ];
 
-type ProjectImage = { src: string; alt: string; width: number; height: number; caption?: string };
+type ProjectImage = { src: string; alt: string; width: number; height: number; caption?: string; store?: "Google Play" };
 
 type Project = {
   slug: string;
@@ -79,8 +79,7 @@ type Project = {
   technologies?: string[];
   image?: ProjectImage;
   gallery?: ProjectImage[];
-  source?: string;
-  stores?: { appStore?: string; googlePlay?: string };
+  stores?: { appStore?: string; appStoreVersion?: string; googlePlay?: string };
 };
 
 const personal: Project[] = [
@@ -92,7 +91,7 @@ const personal: Project[] = [
 ];
 
 const mobileStack = ["React Native", "Expo", "TypeScript"];
-const professional: { id: string; company: string; technologies: string[]; source?: string; items: Project[] }[] = [
+const professional: { id: string; company: string; technologies: string[]; items: Project[] }[] = [
   {
     id: "picpay",
     company: picpay,
@@ -100,30 +99,31 @@ const professional: { id: string; company: string; technologies: string[]; sourc
     items: [
       {
         slug: "picpay-empresas", name: "PicPay Empresas", status: "published",
+        image: { src: "/projetos/picpay-empresas.webp", alt: "Captura oficial do aplicativo", width: 506, height: 900, store: "Google Play" },
         stores: {
           appStore: "https://apps.apple.com/br/app/picpay-empresas-conta-pj/id1208271019",
           googlePlay: "https://play.google.com/store/apps/details?id=com.picpay.business",
         },
         summary: "Login, gestão de acessos e redefinição de senha.",
         context: "O PicPay Empresas oferece uma conta digital para CNPJs. No time de Experiência Segura, trabalho nos fluxos de login, gestão de acessos e recuperação de conta.",
-        contribution: "Desenvolvo e mantenho os serviços de backend desses fluxos. Investigo problemas reportados pelo suporte, corrijo falhas e atualizo serviços. Também trabalho em validações e notificações por e-mail relacionadas à segurança da conta.",
+        contribution: "Desenvolvo e mantenho serviços de backend para autenticação, gestão de acessos e recuperação de conta. Minha atuação inclui a investigação de incidentes reportados pelo suporte, a correção de falhas, a atualização de serviços e a implementação de validações e notificações de segurança por e-mail.",
       },
     ],
   },
   {
     id: "ndd",
     company: ndd,
-    source: contacts.LinkedIn,
     technologies: mobileStack,
     items: [
       {
         slug: "nddmove", name: "NDDMove", status: "published",
+        image: { src: "/projetos/nddmove.webp", alt: "Captura oficial do aplicativo", width: 506, height: 900, store: "Google Play" },
         stores: {
           googlePlay: "https://play.google.com/store/apps/details?id=com.nddcargo.icomprova",
         },
         summary: "Gestão de rotas e comprovação de entregas, inclusive offline.",
         context: "O aplicativo reúne o acompanhamento de viagens em tempo real, a gestão de rotas e a confirmação digital das entregas.",
-        contribution: "Implementei, junto com a equipe, o registro offline de canhotos para comprovar entregas. Trabalhei no armazenamento local com Expo SQLite e nos serviços que enviavam os registros ao backend quando a conexão voltava. Também fiz ajustes visuais, refatorei partes do app e implementei o fluxo de CI/CD para gerar APKs de teste e builds destinados à loja.",
+        contribution: "Participei da implementação do registro offline de comprovantes de entrega, com persistência local via Expo SQLite e sincronização com o backend após o restabelecimento da conexão. Também contribuí para ajustes de interface e refatorações, além de implementar a automação de builds Android para testes e publicação.",
         technologies: [...mobileStack, "Expo SQLite", "Jest", "APIs REST"],
       },
     ],
@@ -131,85 +131,91 @@ const professional: { id: string; company: string; technologies: string[]; sourc
   {
     id: "useall",
     company: useall,
-    source: contacts.LinkedIn,
     technologies: ["React Native", "JavaScript"],
     items: [
       {
         slug: "useall-app", name: "Useall App 3.0", status: "published",
+        image: { src: "/projetos/useall-app.webp", alt: "Captura oficial do aplicativo", width: 506, height: 900, store: "Google Play" },
         stores: {
+          appStore: "https://apps.apple.com/br/app/useall-app-4-0/id6736486610",
+          appStoreVersion: "4.0",
           googlePlay: "https://play.google.com/store/apps/details?id=br.com.useall.testeuseapp",
         },
         summary: "Comunicação e colaboração entre equipes.",
         context: "As equipes podem conversar por chat, compartilhar documentos e acompanhar tarefas e comunicados da empresa no mesmo aplicativo.",
-        contribution: "Adaptei o Useall App 3.0 para funcionar online, removendo o suporte ao modo offline do aplicativo interno. Trabalhei na comunicação do chat, corrigi bugs, atualizei versões do app e publiquei atualizações nas lojas.",
+        contribution: "Adaptei o aplicativo interno para operação online, removendo o suporte ao modo offline. Atuei na comunicação do chat, na correção de falhas e na atualização de versões, incluindo a publicação de novas versões nas lojas.",
       },
       {
         slug: "izy-vistoriador", name: "iZY Vistoriador", status: "published",
+        image: { src: "/projetos/izy-vistoriador.webp", alt: "Captura oficial do aplicativo", width: 415, height: 900, store: "Google Play" },
         stores: {
           googlePlay: "https://play.google.com/store/apps/details?id=br.com.useall.izyvistoria",
         },
         summary: "Laudos e imagens de vistorias.",
         context: "O vistoriador revisa o laudo enviado pelo atendente e anexa as fotos diretamente no aplicativo, sem precisar transferi-las entre aparelhos.",
-        contribution: "Corrigi falhas no envio de fotos das vistorias e na listagem de vistorias já realizadas. Também participei da manutenção do aplicativo e das atualizações de versão para publicação nas lojas.",
+        contribution: "Corrigi falhas no envio de fotos e na exibição do histórico de vistorias concluídas. Também contribuí para a manutenção do aplicativo e para as atualizações necessárias à publicação nas lojas.",
       },
     ],
   },
   {
     id: "ada",
     company: ada,
-    source: contacts.LinkedIn,
     technologies: mobileStack,
     items: [
       {
         slug: "livros-escolares", name: "Livros Escolares", status: "published",
+        image: { src: "/projetos/livros-escolares.webp", alt: "Captura oficial do aplicativo", width: 506, height: 900, store: "Google Play" },
         stores: {
           appStore: "https://apps.apple.com/br/app/livros-escolares/id6463234816",
           googlePlay: "https://play.google.com/store/apps/details?id=com.livrosescolares.app",
         },
         summary: "Compra de materiais escolares e uniformes.",
         context: "Pais e responsáveis podem consultar o catálogo, comprar pelo aplicativo e acompanhar novidades e promoções.",
-        contribution: "Participei do desenvolvimento desde o início, adaptando a base do app Polipet para o catálogo escolar. Trabalhei nas telas e na integração de vendas via GraphQL.",
+        contribution: "Participei do desenvolvimento do aplicativo desde o início, adaptando a base do Polipet para o catálogo escolar. Desenvolvi interfaces e contribuí para a integração do fluxo de vendas via GraphQL.",
         technologies: [...mobileStack, "GraphQL"],
       },
       {
         slug: "imbraforte-blindados", name: "Imbraforte Blindados", status: "published",
+        image: { src: "/projetos/imbraforte-blindados.webp", alt: "Captura oficial do aplicativo", width: 415, height: 900, store: "Google Play" },
         stores: {
           appStore: "https://apps.apple.com/br/app/imbraforte/id6456891981",
           googlePlay: "https://play.google.com/store/apps/details?id=com.adalovelace.dev.imbraforte",
         },
         summary: "Controle de dispositivos de segurança.",
         context: "O aplicativo permite monitorar e controlar cofres e fechaduras.",
-        contribution: "Iniciei o desenvolvimento mobile e trabalhei nas telas, na integração com o backend e na comunicação por Bluetooth com as fechaduras.",
+        contribution: "Iniciei o desenvolvimento do aplicativo mobile e atuei na implementação das interfaces, na integração com o backend e na comunicação das fechaduras via Bluetooth.",
       },
       {
         slug: "jugasa", name: "Jugasa", status: "published",
+        image: { src: "/projetos/jugasa.webp", alt: "Captura oficial do aplicativo", width: 414, height: 736, store: "Google Play" },
         stores: {
           googlePlay: "https://play.google.com/store/apps/details?id=com.jugasa.app",
         },
         summary: "Pós-venda e manutenção de veículos.",
         context: "O cliente acompanha a manutenção do veículo, consulta peças e pode trocar pontos acumulados nas compras por peças e serviços.",
-        contribution: "Iniciei o desenvolvimento mobile e trabalhei nas telas e na integração com o backend, incluindo a parte de análise dos veículos.",
+        contribution: "Iniciei o desenvolvimento do aplicativo mobile, com atuação nas interfaces e na integração com o backend, incluindo funcionalidades de análise de veículos.",
       },
       {
         slug: "polipet", name: "Polipet", status: "published",
+        image: { src: "/projetos/polipet.webp", alt: "Captura oficial do aplicativo", width: 506, height: 900, store: "Google Play" },
         stores: {
           appStore: "https://apps.apple.com/br/app/polipet/id1612660053",
           googlePlay: "https://play.google.com/store/apps/details?id=com.adalovelace.polipet",
         },
         summary: "Compras de produtos para pets pelo celular.",
         context: "O app da Polipet oferece um catálogo de produtos para pets e permite fazer compras pelo celular.",
-        contribution: "Entrei com o app já em andamento e atuei principalmente na manutenção, fazendo ajustes e adicionando funcionalidades.",
-        source: undefined,
+        contribution: "Atuei na manutenção do aplicativo de comércio eletrônico, na correção de falhas e na implementação de novas funcionalidades em uma base existente.",
       },
       {
         slug: "darwin-saude", name: "Darwin Saúde", status: "published",
+        image: { src: "/projetos/darwin-saude.webp", alt: "Captura oficial do aplicativo", width: 506, height: 900, store: "Google Play" },
         stores: {
           appStore: "https://apps.apple.com/br/app/darwin-sa%C3%BAde/id1660809256",
           googlePlay: "https://play.google.com/store/apps/details?id=com.darwinapp.app",
         },
         summary: "Histórico de saúde no celular ou tablet.",
         context: "O Darwin reúne dados de diferentes sistemas de prontuário. O paciente pode consultar exames, receitas e vacinas no mesmo aplicativo.",
-        contribution: "Iniciei o app e desenvolvi as telas da primeira versão. Entre 2022 e 2023, também fiz manutenção e adicionei funcionalidades.",
+        contribution: "Iniciei o desenvolvimento do aplicativo e implementei as interfaces da primeira versão. Entre 2022 e 2023, também atuei na manutenção e na evolução de funcionalidades.",
       },
     ],
   },
@@ -218,12 +224,12 @@ const professional: { id: string; company: string; technologies: string[]; sourc
 export type PortfolioProject = Project & { company?: string };
 
 export const personalProjects = personal.filter(project => project.status !== "draft");
-export const companies = professional.map(({ id, company, technologies, source, items }) => ({
+export const companies = professional.map(({ id, company, technologies, items }) => ({
   id,
   company,
   projects: items
     .filter(project => project.status !== "draft")
-    .map(project => ({ company, technologies, source, ...project })),
+    .map(project => ({ company, technologies, ...project })),
 })).filter(group => group.projects.length > 0);
 
 export const details: PortfolioProject[] = [

@@ -365,7 +365,10 @@
 .category::before { margin-right: 0.8em; vertical-align: middle; }
 .intro h1 { font-size: clamp(2.8rem, 7vw, 6.4rem); overflow-wrap: anywhere; }
 .intro h1 + p { margin-top: 1rem; font-size: clamp(1.25rem, 2.2vw, 2rem); }
-.cover { width: 100%; height: auto; margin-bottom: 3rem; border-radius: 0.5rem; }
+.projectMedia { display: grid; justify-items: center; gap: 0.75rem; margin: 0 0 2.5rem; text-align: center; }
+.projectMedia a { display: inline-block; border-radius: 0.6rem; }
+.projectMedia figcaption { max-width: 38ch; font-size: 0.875rem; line-height: 1.5; color: var(--klc-grafite); }
+.cover { display: block; width: auto; max-width: min(100%, 26rem); height: auto; max-height: min(55svh, 26rem); object-fit: contain; border-radius: 0.6rem; }
 .rows > div { padding-block: 2.25rem; }
 .rows dt { font-size: clamp(1.55rem, 2.7vw, 2.4rem); font-weight: 600; letter-spacing: -0.04em; }
 .rows dd { font-size: clamp(1.125rem, 1.65vw, 1.5rem); line-height: 1.55; }

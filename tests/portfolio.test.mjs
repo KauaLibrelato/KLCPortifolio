@@ -20,6 +20,10 @@ test("Sitemap, idiomas, links internos e imagens", () => {
     assert.ok(!page.includes('undefined</'));
     for (const [, link] of page.matchAll(/<a [^>]*?href="([/#][^"]*)"/g)) {
       const target = new URL(link, href);
+      if (/\.(avif|gif|jpe?g|png|svg|webp)$/i.test(target.pathname)) {
+        assert.ok(read(target.pathname).length, link);
+        continue;
+      }
       const destination = html(target.pathname);
       if (target.hash) assert.ok(destination.includes('id="' + target.hash.slice(1) + '"'), link);
     }

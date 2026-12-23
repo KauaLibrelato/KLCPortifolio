@@ -38,6 +38,7 @@ for (const url of urls) {
       const target = new URL(address.replaceAll("&amp;", "&"), url);
       if (target.protocol !== "https:" && target.protocol !== "http:") continue;
       if (target.origin !== origin.origin) external.add(target.href);
+      else if (/\.(avif|gif|jpe?g|png|svg|webp)$/i.test(target.pathname)) assets.add(target.href);
     }
     for (const [, address] of html.matchAll(/<(?:img|script|link) [^>]*?(?:src|href)="(\/[^"]+)"/g)) {
       const asset = new URL(address.replaceAll("&amp;", "&"), url);
@@ -51,6 +52,7 @@ for (const [path, html] of pages) {
     for (const [, address] of html.matchAll(/<a [^>]*?href="([/#][^"]*)"/g)) {
       const target = new URL(address.replaceAll("&amp;", "&"), new URL(path, origin));
       if (target.origin !== origin.origin) continue;
+      if (assets.has(target.href)) continue;
       const destination = pages.get(target.pathname);
       if (!destination) throw new Error(`Missing page: ${target.pathname}`);
       if (target.hash && !destination.includes(`id="${target.hash.slice(1)}"`)) {
