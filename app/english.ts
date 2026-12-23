@@ -56,7 +56,7 @@ export const projects: Record<string, Pick<PortfolioProject, "summary" | "contex
   "useall-app": {
     summary: "Team communication and collaboration.",
     context: "Teams can chat, share documents and track tasks and company announcements in one app.",
-    contribution: "I maintained Useall App 3.0 and helped migrate legacy versions of the app.",
+    contribution: "I adapted Useall App 3.0 to run online by removing offline support from the internal app. I worked on chat communication, fixed bugs, upgraded the app and published updates to the app stores.",
   },
   "izy-vistoriador": {
     summary: "Inspection reports and photos.",

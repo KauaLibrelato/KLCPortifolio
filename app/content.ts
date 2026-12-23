@@ -141,7 +141,7 @@ const professional: { id: string; company: string; technologies: string[]; sourc
         },
         summary: "Comunicação e colaboração entre equipes.",
         context: "As equipes podem conversar por chat, compartilhar documentos e acompanhar tarefas e comunicados da empresa no mesmo aplicativo.",
-        contribution: "Trabalhei na manutenção do Useall App 3.0 e na migração de versões legadas do aplicativo.",
+        contribution: "Adaptei o Useall App 3.0 para funcionar online, removendo o suporte ao modo offline do aplicativo interno. Trabalhei na comunicação do chat, corrigi bugs, atualizei versões do app e publiquei atualizações nas lojas.",
       },
       {
         slug: "izy-vistoriador", name: "iZY Vistoriador", status: "published",
