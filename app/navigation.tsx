@@ -17,6 +17,25 @@ export default function Navigation({ detail }: { detail: boolean }) {
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || !menu.current?.open) return;
+      menu.current.open = false;
+      menu.current.querySelector("summary")?.focus();
+    };
+    const closeOutside = (event: PointerEvent) => {
+      if (menu.current?.open && event.target instanceof Node && !menu.current.contains(event.target)) {
+        menu.current.open = false;
+      }
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    document.addEventListener("pointerdown", closeOutside);
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape);
+      document.removeEventListener("pointerdown", closeOutside);
+    };
+  }, []);
+
+  useEffect(() => {
     const sections = links.map(([id]) => document.getElementById(id)).reverse();
     const update = () => {
       setShowTop(window.scrollY > window.innerHeight * 0.65);
@@ -45,12 +64,6 @@ export default function Navigation({ detail }: { detail: boolean }) {
     <nav aria-label="Principal">
       <div className={s.desktop}>{items.slice(0, -1)}</div>
       <details className={s.menu} ref={menu}
-        onKeyDown={event => {
-          if (event.key === "Escape") {
-            event.currentTarget.open = false;
-            event.currentTarget.querySelector("summary")?.focus();
-          }
-        }}
         onBlur={event => {
           if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
             event.currentTarget.open = false;

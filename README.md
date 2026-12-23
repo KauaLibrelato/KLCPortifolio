@@ -56,7 +56,7 @@ As páginas são exportadas como HTML estático, com um `index.html` por rota. O
 
 Em `app/content.ts`, edite o perfil, os contatos, a trajetória e as listas de projetos. Use um slug único por projeto. O estado controla o que aparece no site.
 
-- `draft` mantém o registro fora da listagem e das rotas. A aba Pessoais permanece vazia enquanto todos os itens forem rascunhos.
+- `draft` mantém o registro fora da listagem e das rotas. A aba Pessoais fica oculta enquanto todos os itens forem rascunhos.
 - `listed` mostra apenas o nome, sem link de detalhe.
 - `published` inclui o projeto na lista e gera `/projetos/[slug]`. Preencha apenas campos confirmados. Para uma imagem autorizada, informe o caminho público, o texto alternativo e as dimensões.
 
@@ -64,6 +64,9 @@ Rascunhos também fazem parte do código-fonte. Mantenha dados internos fora do 
 
 ## Estrutura
 
+- `app/seo.ts` centraliza o endereço de produção, as prévias de compartilhamento e os dados públicos do perfil. Atualize `siteUrl` ao trocar de domínio. A capa de 1200 × 630 está em `public/klc-social.png`.
+- `app/sitemap.ts` inclui a home e os projetos publicados. `app/robots.ts` aponta para esse mapa.
+- `public/_headers` define as regras de cache e os cabeçalhos de segurança dos arquivos estáticos no Workers.
 - `app/layout.tsx` define o layout raiz e os metadados gerais.
 - `app/globals.css` declara variáveis visuais da KLC, fontes locais e estilos de base.
 - `app/page.tsx` monta a apresentação, os projetos por empresa, a experiência profissional e a formação acadêmica. Em `app/content.ts`, cada grupo profissional define as tecnologias comuns, que podem ser substituídas por projeto.

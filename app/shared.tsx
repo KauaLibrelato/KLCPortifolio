@@ -6,7 +6,7 @@ import s from "./page.module.css";
 
 function Logo() {
   return (
-    <Link className={s.logo} href="/#inicio" aria-label="KLC, início">
+    <Link className={s.logo} href="/#inicio" prefetch={false} aria-label="KLC, início">
       <Image src="/brand/logos/k-principal-escuro.svg" alt="" width={76} height={76} />
     </Link>
   );

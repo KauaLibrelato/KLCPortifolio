@@ -2,7 +2,14 @@ import Portrait from "./portrait";
 import Link from "next/link";
 import { companies, education, experience, personalProjects, profile, type PortfolioProject } from "./content";
 import { Bit, Footer, Header } from "./shared";
+import { fullName, pageMetadata, person } from "./seo";
 import s from "./page.module.css";
+
+export const metadata = pageMetadata(
+  "/",
+  `${fullName} | ${profile.role} · KLC`,
+  `Conheça os projetos de desenvolvimento mobile e backend de ${fullName}, sua experiência profissional e formação acadêmica.`,
+);
 
 function ProjectList({ items }: { items: PortfolioProject[] }) {
   if (!items.length) return null;
@@ -25,8 +32,10 @@ function ProjectList({ items }: { items: PortfolioProject[] }) {
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
       <Header />
-      <main id="conteudo">
+      <main id="conteudo" tabIndex={-1}>
         <div className={s.wrap + " " + s.hero}>
           <div>
             <p className={s.handle}>{profile.handle}</p>
@@ -39,9 +48,9 @@ export default function Home() {
         </div>
         <section id="projetos" className={s.paper}>
           <div className={s.wrap}>
-            <h2>Projetos</h2>
+            <h2>{personalProjects.length ? "Projetos" : "Projetos profissionais"}</h2>
             <div className={s.collections}>
-              <div className={s.filters} role="group" aria-label="Categoria de projetos">
+              {personalProjects.length > 0 && <div className={s.filters} role="group" aria-label="Categoria de projetos">
                 <label>
                   <input type="radio" name="categoria" value="profissionais" defaultChecked />
                   Profissionais
@@ -50,7 +59,7 @@ export default function Home() {
                   <input type="radio" name="categoria" value="pessoais" />
                   Pessoais
                 </label>
-              </div>
+              </div>}
               <div className={s.professional}>
                 {companies.map(({ company, projects }, index) => (
                   <details className={s.company} key={company} open={index === 0}>

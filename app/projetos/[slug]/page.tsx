@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { details } from "../../content";
+import { fullName, pageMetadata } from "../../seo";
 import { Bit, Footer, Header } from "../../shared";
 import s from "../../page.module.css";
 
@@ -20,7 +21,12 @@ async function getProject(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props) {
   const project = await getProject(params);
-  return { title: project.name, description: project.summary };
+  const label = project.company ? `${project.name} · ${project.company}` : project.name;
+  return pageMetadata(
+    `/projetos/${project.slug}/`,
+    `${label} | ${fullName}`,
+    project.context ?? project.summary ?? `Projeto de ${fullName}.`,
+  );
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -33,7 +39,7 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <>
       <Header detail />
-      <main id="conteudo">
+      <main id="conteudo" tabIndex={-1}>
         <div className={s.wrap + " " + s.intro}>
           <Link href="/#projetos"><span aria-hidden="true">←</span> Voltar aos projetos</Link>
           <p className={s.category}>

@@ -1,12 +1,4 @@
 @font-face {
-  font-family: "Geist KLC";
-  src: url("/fonts/geist-variable.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-}
-
-@font-face {
   font-family: "Geist Mono KLC";
   src: url("/fonts/geist-mono-variable.woff2") format("woff2");
   font-style: normal;
@@ -30,7 +22,6 @@
   --klc-nevoa: #afc4db;
   --klc-grafite: #465c75;
   --klc-cobre: #aa4009;
-  --font-klc-sans: "Geist KLC";
   --font-klc-mono: "Geist Mono KLC";
   --font-klc-pixel: "Geist Pixel KLC";
 }
