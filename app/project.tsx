@@ -76,12 +76,12 @@ export default async function ProjectPage({ params, en }: Props & { en: boolean 
                   <dt>{en ? "App listings" : "Lojas do aplicativo"}</dt>
                   <dd>
                     {project.stores.appStore && (
-                      <a href={project.stores.appStore}>
+                      <a href={project.stores.appStore} target="_blank" rel="noopener">
                         App Store{project.stores.appStoreVersion && ` · ${project.stores.appStoreVersion}`} <span aria-hidden="true">↗</span>
                       </a>
                     )}
                     {project.stores.appStore && project.stores.googlePlay && " · "}
-                    {project.stores.googlePlay && <a href={project.stores.googlePlay}>Google Play <span aria-hidden="true">↗</span></a>}
+                    {project.stores.googlePlay && <a href={project.stores.googlePlay} target="_blank" rel="noopener">Google Play <span aria-hidden="true">↗</span></a>}
                   </dd>
                 </div>
               )}

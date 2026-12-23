@@ -27,6 +27,9 @@ test("Sitemap, idiomas, links internos e imagens", () => {
       const destination = html(target.pathname);
       if (target.hash) assert.ok(destination.includes('id="' + target.hash.slice(1) + '"'), link);
     }
+    for (const [tag] of page.matchAll(/<a [^>]*?href="https?:[^>]*>/g)) {
+      assert.ok(tag.includes('target="_blank"') && tag.includes('rel="noopener"'), pathname + " abre fora da nova aba: " + tag);
+    }
     for (const [, src] of page.matchAll(/<img [^>]*?src="(\/[^"]+)"/g)) {
       assert.ok(read(src).length, src);
     }

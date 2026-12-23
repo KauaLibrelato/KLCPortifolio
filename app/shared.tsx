@@ -46,7 +46,7 @@ export function Footer({ en = false }: { en?: boolean }) {
       <div className={s.signature}><Logo en={en} /><Link href={paths(en).links} prefetch={false}>{profile.handle}</Link></div>
       <nav aria-label={en ? "Contact" : "Contato"}>
         {(Object.keys(contacts) as Array<keyof typeof contacts>).map(name => (
-          <a key={name} href={contacts[name]} aria-label={name} title={name}>
+          <a key={name} href={contacts[name]} target="_blank" rel="noopener" aria-label={name} title={name}>
             <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="currentColor">
               {icons[name]}
             </svg>
