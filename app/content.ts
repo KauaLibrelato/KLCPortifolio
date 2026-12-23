@@ -96,7 +96,7 @@ const professional: { id: string; company: string; technologies: string[]; sourc
   {
     id: "picpay",
     company: picpay,
-    technologies: ["Kotlin", "Java", "PHP", "SQL", "NoSQL"],
+    technologies: ["Kotlin", "Java", "PHP", "PostgreSQL", "MongoDB"],
     items: [
       {
         slug: "picpay-empresas", name: "PicPay Empresas", status: "published",
