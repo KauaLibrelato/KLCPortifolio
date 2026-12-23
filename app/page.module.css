@@ -657,14 +657,10 @@
   width: 44px;
   height: 44px;
   padding: 0;
-  border-radius: 50%;
-  border: 1px solid #afc4db66;
 }
 .language svg { border-radius: 3px; }
-.language:is(:hover,:focus-visible), .header nav a.language:is(:hover,:focus-visible) {
-  background: var(--klc-ardosia);
-  border-color: var(--klc-laranja);
-}
+.language:hover svg { filter: brightness(1.15); }
+.language:focus-visible { outline-color: var(--klc-laranja); }
 .signature a:hover { color: var(--klc-laranja); }
 .list li:target { box-shadow: inset 4px 0 var(--klc-laranja); padding-left: 1rem; }
 .company:target > summary h3 { color: var(--klc-cobre); }
