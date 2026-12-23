@@ -43,7 +43,7 @@ npm run build
 - O workflow **Site health** roda às segundas-feiras, às 11h23 UTC, e pode ser executado manualmente na aba Actions. Confere o sitemap, URLs, âncoras, arquivos, metadados básicos e erros 404. Links externos que bloqueiam requisições automatizadas aparecem para revisão manual.
 - O mesmo workflow realiza auditorias Lighthouse em perfil mobile na home, na versão em inglês, na página de links e em PicPay Empresas. As pontuações aparecem no resumo da execução e os relatórios JSON ficam disponíveis por 30 dias.
 - O comando `node scripts/check-production.mjs` executa as verificações de produção localmente.
-- A pasta estática do artefato pode ser extraída e servida localmente com `python3 -m http.server 4173 --bind 127.0.0.1 --directory out`. Previews hospedados dependem da integração de branches do Cloudflare Workers (Settings → Build → Branch control → Enable Preview Builds). Use a opção de preview da Cloudflare para a `develop`.
+- A pasta estática do artefato pode ser extraída e servida localmente com `python3 -m http.server 4173 --bind 127.0.0.1 --directory out`. A Cloudflare está configurada para publicar a branch `develop` em [preview](https://develop-klc-dev.klcdevv.workers.dev/). O bloco `previews` do `wrangler.jsonc` habilita o comando `npx wrangler preview`.
 
 O build da Cloudflare roda o lint no pré-build e os testes no pós-build. O TypeScript também é verificado durante a compilação do Next.js. Os checks do GitHub permitem revisar alterações e relatórios antes da integração. As métricas Lighthouse são medições de laboratório.
 
