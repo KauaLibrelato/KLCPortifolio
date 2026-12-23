@@ -135,8 +135,32 @@ const personal: Project[] = [
     contribution: "Na versão da faculdade, Jean Nesi e eu ficamos com o front-end. Depois da entrega, continuei o projeto: refiz as telas em Next.js, adicionei login e banco de dados com Supabase e integrei pagamentos com a AbacatePay em ambiente de testes.",
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "AbacatePay"],
   },
-  { slug: "casa-fratoni", name: "Casa Fratoni", status: "draft" },
-  { slug: "boteco-do-centro", name: "Boteco do Centro", status: "draft" },
+  {
+    slug: "casa-fratoni", name: "Casa Fratoni", status: "published",
+    image: { src: "/projetos/casa-fratoni-1.webp", alt: "Tela inicial da Casa Fratoni com pedidos e eventos em aberto, com dados fictícios", altEn: "Casa Fratoni overview with open orders and events, using fictional data", width: 1440, height: 875 },
+    gallery: [
+      { src: "/projetos/casa-fratoni-2.webp", alt: "Pedido da Casa Fratoni com total, custo, lucro e pagamento, com dados fictícios", altEn: "Casa Fratoni order with total, cost, profit and payment, using fictional data", width: 1440, height: 875 },
+      { src: "/projetos/casa-fratoni-3.webp", alt: "Receitas da Casa Fratoni com custo, preço e lucro estimado, com dados fictícios", altEn: "Casa Fratoni recipes with cost, price and estimated profit, using fictional data", width: 1440, height: 875 },
+      { src: "/projetos/casa-fratoni-4.webp", alt: "Tela de produção da Casa Fratoni com os eventos confirmados, com dados fictícios", altEn: "Casa Fratoni production screen with confirmed events, using fictional data", width: 1440, height: 875 },
+    ],
+    summary: "Gestão de pedidos e custos para uma confeitaria.",
+    context: "A Casa Fratoni é uma confeitaria artesanal. O sistema reúne pedidos, clientes, receitas, insumos, produção e eventos e mostra o custo, o preço e o lucro de cada pedido. Ele é de uso interno, por isso as fotos usam dados fictícios.",
+    contribution: "Desenvolvi o sistema, da interface ao banco de dados. O custo de cada receita usa o preço da última compra dos insumos. Cada pedido guarda os custos e o lucro do momento em que foi salvo, então uma mudança de preço não altera o histórico. Também fiz os orçamentos em PDF e imagem e o controle de eventos e festivais.",
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase"],
+  },
+  {
+    slug: "boteco-do-centro", name: "Boteco do Centro", status: "published",
+    image: { src: "/projetos/boteco-do-centro-1.webp", alt: "Fechamentos de caixa do Boteco do Centro por dia e forma de pagamento, com dados fictícios", altEn: "Boteco do Centro daily cash closings by payment method, using fictional data", width: 1440, height: 875 },
+    gallery: [
+      { src: "/projetos/boteco-do-centro-2.webp", alt: "Formulário de fechamento de caixa com o total calculado, com dados fictícios", altEn: "Cash closing form with the calculated total, using fictional data", width: 1440, height: 875 },
+      { src: "/projetos/boteco-do-centro-3.webp", alt: "Compras e despesas do Boteco do Centro com filtros, com dados fictícios", altEn: "Boteco do Centro purchases and expenses with filters, using fictional data", width: 1440, height: 875 },
+      { src: "/projetos/boteco-do-centro-4.webp", alt: "Gráficos de saídas por categoria e entradas por forma de pagamento, com dados fictícios", altEn: "Charts of expenses by category and income by payment method, using fictional data", width: 1440, height: 875 },
+    ],
+    summary: "Controle financeiro para um bar.",
+    context: "O sistema organiza as finanças de um bar. Nele ficam registrados o fechamento de caixa de cada dia, as compras e as despesas. O painel e os relatórios mostram entradas, saídas e saldo do período. Ele é de uso interno, por isso as fotos usam dados fictícios.",
+    contribution: "Desenvolvi a interface, as regras de cálculo e o banco de dados. Os totais são calculados em centavos inteiros, para evitar erros de arredondamento, e o mês segue o ciclo do bar, do dia 7 ao dia 6. Também fiz a exportação dos relatórios em CSV e PDF.",
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Recharts", "Vitest"],
+  },
 ];
 
 // Capturas extras em public/projetos/, numeradas a partir de 2: slug-2.webp, slug-3.webp…

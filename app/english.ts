@@ -43,6 +43,16 @@ export const courses: Record<string, { course: string; period: string; status: s
 };
 
 export const projects: Record<string, Pick<PortfolioProject, "summary" | "context" | "contribution" | "result">> = {
+  "casa-fratoni": {
+    summary: "Order and cost management for a confectionery.",
+    context: "Casa Fratoni is an artisan confectionery. The system brings together orders, customers, recipes, supplies, production and events, and shows the cost, price and profit of each order. It is for internal use, so the photos show fictional data.",
+    contribution: "I built the system, from the interface to the database. Each recipe’s cost uses the latest purchase price of its supplies. Every order keeps the costs and profit from when it was saved, so price changes don’t alter past records. I also built the PDF and image quotes and the tracking of events and festivals.",
+  },
+  "boteco-do-centro": {
+    summary: "Finance tracking for a bar.",
+    context: "The system organizes the finances of a bar. It records each day’s cash closing, purchases and expenses. The dashboard and reports show income, expenses and balance for the period. It is for internal use, so the photos show fictional data.",
+    contribution: "I built the interface, the calculation rules and the database. Totals are calculated in whole cents to avoid rounding errors, and the month follows the bar’s own cycle, from the 7th to the 6th. I also built the CSV and PDF report exports.",
+  },
   "estuda-ai": {
     summary: "Boards for organizing your studies.",
     context: "EstudaAi turns exam preparation into a visual board. Students split the material into cards, drag each one along as they advance and track their progress up to the exam date. It started as a university project.",
