@@ -20,6 +20,10 @@ test("Sitemap, idiomas, links internos e imagens", () => {
     assert.ok(!page.includes('undefined</'));
     for (const [, link] of page.matchAll(/<a [^>]*?href="([/#][^"]*)"/g)) {
       const target = new URL(link, href);
+      if (/\.(avif|gif|jpe?g|png|svg|webp)$/i.test(target.pathname)) {
+        assert.ok(read(target.pathname).length, link);
+        continue;
+      }
       const destination = html(target.pathname);
       if (target.hash) assert.ok(destination.includes('id="' + target.hash.slice(1) + '"'), link);
     }
@@ -49,7 +53,7 @@ for (const en of [false, true]) {
       assert.ok(sitemap.some(url => url.href === origin + path));
       assert.ok(project.includes('<html lang="' + lang + '"'));
       assert.ok(project.includes('href="' + home + '#project-' + slug + '"'));
-      assert.ok(project.includes(en ? "Share project" : "Compartilhar projeto"));
+      assert.doesNotMatch(project, /Share project|Compartilhar projeto/);
       for (const [rel, adjacent] of [["prev", slugs[i+1]], ["next", slugs[i-1]]]) {
         const tag = project.match(new RegExp('<a[^>]*rel="' + rel + '"[^>]*>'))?.[0];
         assert.equal(tag?.match(/href="([^"]+)"/)?.[1], adjacent && root + adjacent + "/", slug + " " + rel);

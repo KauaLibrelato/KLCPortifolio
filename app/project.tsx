@@ -4,8 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { details } from "./content";
-import { fullName, pageMetadata, siteUrl } from "./seo";
-import ShareProject from "./share";
+import { fullName, pageMetadata } from "./seo";
 import { Bit, Footer, Header } from "./shared";
 import s from "./page.module.css";
 
@@ -50,10 +49,7 @@ export default async function ProjectPage({ params, en }: Props & { en: boolean 
       <main id="conteudo" className={s.project} tabIndex={-1} key={project.slug}>
         <div className={s.progress} aria-hidden="true" />
         <div className={s.wrap + " " + s.intro}>
-          <div className={s.tools}>
-            <a href={route.back(project.slug)}><span aria-hidden="true">←</span> {en ? "Projects" : "Projetos"}</a>
-            <ShareProject en={en} title={project.name} url={new URL(route.project(project.slug), siteUrl).href} />
-          </div>
+          <a className={s.projectBack} href={route.back(project.slug)}><span aria-hidden="true">←</span> {en ? "Projects" : "Projetos"}</a>
           <p className={s.category}>
             {project.company ? `${en ? "Professional project" : "Projeto profissional"} · ${project.company}` : (en ? "Personal project" : "Projeto pessoal")}
           </p>
@@ -63,9 +59,21 @@ export default async function ProjectPage({ params, en }: Props & { en: boolean 
         <div className={s.paper}>
           <div className={s.wrap}>
             {project.image && (
-              <Image className={s.cover} src={project.image.src} alt={project.image.alt}
-                width={project.image.width} height={project.image.height}
-                sizes="(max-width: 1440px) 90vw, 1240px" />
+              <figure className={s.projectMedia}>
+                <a href={project.image.src} target="_blank" rel="noopener"
+                  aria-label={en ? `Enlarge ${project.name} image in a new tab` : `Ampliar imagem de ${project.name} em nova aba`}>
+                  <Image className={s.cover} src={project.image.src}
+                    alt={project.image.store ? (en ? `Official screenshot of ${project.name}` : `Captura oficial de ${project.name}`) : project.image.alt}
+                    width={project.image.width} height={project.image.height} />
+                </a>
+                {(project.image.store || project.image.caption) && (
+                  <figcaption>
+                    {project.image.store
+                      ? (en ? `Official ${project.image.store} screenshot. The version shown may be newer than my work.` : `Captura oficial da ${project.image.store}. A versão exibida pode ser posterior à minha atuação.`)
+                      : project.image.caption}
+                  </figcaption>
+                )}
+              </figure>
             )}
             <dl className={s.rows}>
               {sections.map(([title, text]) => text && (
@@ -74,8 +82,19 @@ export default async function ProjectPage({ params, en }: Props & { en: boolean 
               {!!project.technologies?.length && (
                 <div><dt>{en ? "Technologies" : "Tecnologias"}</dt><dd>{project.technologies.join(" · ")}</dd></div>
               )}
-              {project.source && (
-                <div><dt>{en ? "Reference" : "Referência"}</dt><dd><a href={project.source}>{en ? "Projects on LinkedIn" : "Projetos no LinkedIn"} ↗</a></dd></div>
+              {project.stores && (
+                <div>
+                  <dt>{en ? "App listings" : "Lojas do aplicativo"}</dt>
+                  <dd>
+                    {project.stores.appStore && (
+                      <a href={project.stores.appStore}>
+                        App Store{project.stores.appStoreVersion && ` · ${project.stores.appStoreVersion}`} <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
+                    {project.stores.appStore && project.stores.googlePlay && " · "}
+                    {project.stores.googlePlay && <a href={project.stores.googlePlay}>Google Play <span aria-hidden="true">↗</span></a>}
+                  </dd>
+                </div>
               )}
             </dl>
             {!!project.gallery?.length && (
