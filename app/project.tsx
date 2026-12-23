@@ -77,6 +77,16 @@ export default async function ProjectPage({ params, en }: Props & { en: boolean 
               {project.source && (
                 <div><dt>{en ? "Reference" : "Referência"}</dt><dd><a href={project.source}>{en ? "Projects on LinkedIn" : "Projetos no LinkedIn"} ↗</a></dd></div>
               )}
+              {project.stores && (
+                <div>
+                  <dt>{en ? "App listings" : "Lojas do aplicativo"}</dt>
+                  <dd>
+                    {project.stores.appStore && <a href={project.stores.appStore}>App Store <span aria-hidden="true">↗</span></a>}
+                    {project.stores.appStore && project.stores.googlePlay && " · "}
+                    {project.stores.googlePlay && <a href={project.stores.googlePlay}>Google Play <span aria-hidden="true">↗</span></a>}
+                  </dd>
+                </div>
+              )}
             </dl>
             {!!project.gallery?.length && (
               <section className={s.gallery} aria-label={en ? "Project gallery" : "Galeria do projeto"}>

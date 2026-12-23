@@ -20,7 +20,7 @@ export const jobs: Record<string, { description: string; periods: string[] }> = 
   },
   "Ada Software House": {
     periods: ["May 2022 – Sep 2023"],
-    description: "I developed apps with React Native, Expo and TypeScript. I helped plan features, integrate REST APIs, test the apps and publish them to app stores.",
+    description: "I built mobile apps with React Native, Expo and TypeScript, from screens to backend integration. I started the Darwin Saúde, Imbraforte Blindados, Jugasa and Livros Escolares apps and helped maintain and extend Polipet.",
   },
 };
 
@@ -66,21 +66,27 @@ export const projects: Record<string, Pick<PortfolioProject, "summary" | "contex
   "livros-escolares": {
     summary: "Shopping for school supplies and uniforms.",
     context: "Parents and guardians can browse the catalog, order supplies and keep up with news and promotions.",
+    contribution: "I worked on the app from the start, adapting the Polipet codebase for the school supplies catalog. I developed screens and helped integrate sales through GraphQL.",
   },
   "imbraforte-blindados": {
     summary: "Security device controls.",
     context: "The app lets users monitor and control safes and locks.",
+    contribution: "I started the mobile app and worked on the screens, backend integration and Bluetooth communication with the locks.",
   },
   jugasa: {
     summary: "After-sales service and vehicle maintenance.",
     context: "Customers can track vehicle maintenance, look up parts and redeem loyalty points for parts and services.",
+    contribution: "I started the mobile app and worked on the screens and backend integration, including the vehicle assessment features.",
   },
   polipet: {
-    summary: "An app I built at Ada Software House with React Native, Expo and TypeScript.",
+    summary: "Shop for pet supplies on mobile.",
+    context: "The Polipet app lets shoppers browse a catalog of pet supplies and place orders on their phones.",
+    contribution: "I joined after development had started and focused on maintenance, fixes and new features.",
   },
   "darwin-saude": {
     summary: "Health records on phones and tablets.",
     context: "Darwin brings together data from different medical record systems. Patients can view test results, prescriptions and vaccination records in one app.",
+    contribution: "I started the app and built the screens for its first release. From 2022 to 2023, I also maintained the app and added features.",
   },
 };
 

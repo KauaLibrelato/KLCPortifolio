@@ -41,7 +41,7 @@ export const experience = [
   {
     company: ada,
     roles: [{ title: "Mobile Developer", period: "Mai. 2022 – set. 2023" }],
-    description: "Desenvolvi aplicativos com React Native, Expo e TypeScript. Participei do planejamento, da integração com APIs REST, dos testes e da publicação nas lojas.",
+    description: "Desenvolvi aplicativos com React Native, Expo e TypeScript, das telas à integração com o backend. Iniciei os apps Darwin Saúde, Imbraforte Blindados, Jugasa e Livros Escolares e ajudei a manter e evoluir o app Polipet.",
   },
 ];
 
@@ -80,6 +80,7 @@ type Project = {
   image?: ProjectImage;
   gallery?: ProjectImage[];
   source?: string;
+  stores?: { appStore?: string; googlePlay?: string };
 };
 
 const personal: Project[] = [
@@ -99,6 +100,10 @@ const professional: { id: string; company: string; technologies: string[]; sourc
     items: [
       {
         slug: "picpay-empresas", name: "PicPay Empresas", status: "published",
+        stores: {
+          appStore: "https://apps.apple.com/br/app/picpay-empresas-conta-pj/id1208271019",
+          googlePlay: "https://play.google.com/store/apps/details?id=com.picpay.business",
+        },
         summary: "Login, gestão de acessos e redefinição de senha.",
         context: "O time de Experiência Segura cuida de como os usuários entram no PicPay Empresas, gerenciam seus acessos e recuperam a conta quando esquecem a senha.",
         contribution: "Desenvolvo e mantenho serviços de backend para autenticação, controle de perfis de acesso e redefinição de senha.",
@@ -113,6 +118,9 @@ const professional: { id: string; company: string; technologies: string[]; sourc
     items: [
       {
         slug: "nddmove", name: "NDDMove", status: "published",
+        stores: {
+          googlePlay: "https://play.google.com/store/apps/details?id=com.nddcargo.icomprova",
+        },
         summary: "Gestão de rotas e comprovação de entregas.",
         context: "O aplicativo reúne o acompanhamento de viagens em tempo real, a gestão de rotas e a confirmação digital das entregas.",
         contribution: "Implementei funcionalidades offline para permitir consultas e operações sem conexão. Também trabalhei na integração com APIs REST, na arquitetura e no desempenho do aplicativo.",
@@ -127,12 +135,18 @@ const professional: { id: string; company: string; technologies: string[]; sourc
     items: [
       {
         slug: "useall-app", name: "Useall App 3.0", status: "published",
+        stores: {
+          googlePlay: "https://play.google.com/store/apps/details?id=br.com.useall.testeuseapp",
+        },
         summary: "Comunicação e colaboração entre equipes.",
         context: "As equipes podem conversar por chat, compartilhar documentos e acompanhar tarefas e comunicados da empresa no mesmo aplicativo.",
         contribution: "Trabalhei na manutenção do Useall App 3.0 e na migração de versões legadas do aplicativo.",
       },
       {
         slug: "izy-vistoriador", name: "iZY Vistoriador", status: "published",
+        stores: {
+          googlePlay: "https://play.google.com/store/apps/details?id=br.com.useall.izyvistoria",
+        },
         summary: "Laudos e imagens de vistorias.",
         context: "O vistoriador revisa o laudo enviado pelo atendente e anexa as fotos diretamente no aplicativo, sem precisar transferi-las entre aparelhos.",
         contribution: "Participei da manutenção e da atualização do iZY Vistoriador, migrando versões legadas para versões mais recentes.",
@@ -147,28 +161,54 @@ const professional: { id: string; company: string; technologies: string[]; sourc
     items: [
       {
         slug: "livros-escolares", name: "Livros Escolares", status: "published",
+        stores: {
+          appStore: "https://apps.apple.com/br/app/livros-escolares/id6463234816",
+          googlePlay: "https://play.google.com/store/apps/details?id=com.livrosescolares.app",
+        },
         summary: "Compra de materiais escolares e uniformes.",
         context: "Pais e responsáveis podem consultar o catálogo, comprar pelo aplicativo e acompanhar novidades e promoções.",
+        contribution: "Participei do desenvolvimento desde o início, adaptando a base do app Polipet para o catálogo escolar. Trabalhei nas telas e na integração de vendas via GraphQL.",
+        technologies: [...mobileStack, "GraphQL"],
       },
       {
         slug: "imbraforte-blindados", name: "Imbraforte Blindados", status: "published",
+        stores: {
+          appStore: "https://apps.apple.com/br/app/imbraforte/id6456891981",
+          googlePlay: "https://play.google.com/store/apps/details?id=com.adalovelace.dev.imbraforte",
+        },
         summary: "Controle de dispositivos de segurança.",
         context: "O aplicativo permite monitorar e controlar cofres e fechaduras.",
+        contribution: "Iniciei o desenvolvimento mobile e trabalhei nas telas, na integração com o backend e na comunicação por Bluetooth com as fechaduras.",
       },
       {
         slug: "jugasa", name: "Jugasa", status: "published",
+        stores: {
+          googlePlay: "https://play.google.com/store/apps/details?id=com.jugasa.app",
+        },
         summary: "Pós-venda e manutenção de veículos.",
         context: "O cliente acompanha a manutenção do veículo, consulta peças e pode trocar pontos acumulados nas compras por peças e serviços.",
+        contribution: "Iniciei o desenvolvimento mobile e trabalhei nas telas e na integração com o backend, incluindo a parte de análise dos veículos.",
       },
       {
         slug: "polipet", name: "Polipet", status: "published",
-        summary: "Aplicativo que desenvolvi na Ada Software House com React Native, Expo e TypeScript.",
+        stores: {
+          appStore: "https://apps.apple.com/br/app/polipet/id1612660053",
+          googlePlay: "https://play.google.com/store/apps/details?id=com.adalovelace.polipet",
+        },
+        summary: "Compras de produtos para pets pelo celular.",
+        context: "O app da Polipet oferece um catálogo de produtos para pets e permite fazer compras pelo celular.",
+        contribution: "Entrei com o app já em andamento e atuei principalmente na manutenção, fazendo ajustes e adicionando funcionalidades.",
         source: undefined,
       },
       {
         slug: "darwin-saude", name: "Darwin Saúde", status: "published",
+        stores: {
+          appStore: "https://apps.apple.com/br/app/darwin-sa%C3%BAde/id1660809256",
+          googlePlay: "https://play.google.com/store/apps/details?id=com.darwinapp.app",
+        },
         summary: "Histórico de saúde no celular ou tablet.",
         context: "O Darwin reúne dados de diferentes sistemas de prontuário. O paciente pode consultar exames, receitas e vacinas no mesmo aplicativo.",
+        contribution: "Iniciei o app e desenvolvi as telas da primeira versão. Entre 2022 e 2023, também fiz manutenção e adicionei funcionalidades.",
       },
     ],
   },
