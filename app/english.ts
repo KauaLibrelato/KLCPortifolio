@@ -66,27 +66,27 @@ export const projects: Record<string, Pick<PortfolioProject, "summary" | "contex
   "livros-escolares": {
     summary: "Shopping for school supplies and uniforms.",
     context: "Parents and guardians can browse the catalog, order supplies and keep up with news and promotions.",
-    contribution: "I contributed from the start of development, adapting the Polipet codebase for the school supplies catalog. I built interfaces and contributed to sales integration through GraphQL.",
+    contribution: "I worked on the app from the start, adapting the Polipet codebase to sell school books and supplies. This included the new screen design, the changes needed for the school catalog and the integration with the Tray e-commerce platform through GraphQL.",
   },
   "imbraforte-blindados": {
     summary: "Security device controls.",
-    context: "The app lets users monitor and control safes and locks.",
-    contribution: "I initiated mobile development and worked on the interfaces, backend integration and Bluetooth communication with the locks.",
+    context: "The app lets users control and manage safes and locks from their phones and decide who can access them, including guests.",
+    contribution: "I started the mobile app and worked on its interfaces and backend integration. I worked on safe and lock controls, Bluetooth connectivity, device setup, and access and guest management.",
   },
   jugasa: {
     summary: "After-sales service and vehicle maintenance.",
-    context: "Customers can track vehicle maintenance, look up parts and redeem loyalty points for parts and services.",
-    contribution: "I initiated mobile development and worked on the interfaces and backend integration, including vehicle assessment features.",
+    context: "The app covers after-sales service for car owners. Customers can check their vehicles, track maintenance, look up parts and read news. Points earned in the loyalty program can be redeemed for parts and services.",
+    contribution: "I started the mobile app and worked on its interfaces and backend integration, including the area where customers check their vehicles.",
   },
   polipet: {
     summary: "Shop for pet supplies on mobile.",
     context: "The Polipet app lets shoppers browse a catalog of pet supplies and place orders on their phones.",
-    contribution: "I maintained the existing e-commerce app, resolved defects and implemented new features.",
+    contribution: "I maintained and improved the app. I fixed bugs, mostly visual ones, built screens and navigation flows, and adjusted GraphQL queries. I also prepared screens for Black Friday and worked on refactoring, migrations and dependency updates.",
   },
   "darwin-saude": {
     summary: "Health records on phones and tablets.",
     context: "Darwin brings together data from different medical record systems. Patients can view test results, prescriptions and vaccination records in one app.",
-    contribution: "I initiated development and implemented the interfaces for the first release. From 2022 to 2023, I also maintained the app and extended its functionality.",
+    contribution: "I started the app and built the interfaces for its first version. I worked on sending and receiving prescriptions, medical reports, test results and patient health tracking, as well as doctor search and viewing and confirming appointments. Between 2022 and 2023, I also maintained and improved these features.",
   },
 };
 
