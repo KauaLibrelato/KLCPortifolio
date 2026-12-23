@@ -121,9 +121,10 @@ const professional: { id: string; company: string; technologies: string[]; sourc
         stores: {
           googlePlay: "https://play.google.com/store/apps/details?id=com.nddcargo.icomprova",
         },
-        summary: "Gestão de rotas e comprovação de entregas.",
+        summary: "Gestão de rotas e comprovação de entregas, inclusive offline.",
         context: "O aplicativo reúne o acompanhamento de viagens em tempo real, a gestão de rotas e a confirmação digital das entregas.",
-        contribution: "Implementei funcionalidades offline para permitir consultas e operações sem conexão. Também trabalhei na integração com APIs REST, na arquitetura e no desempenho do aplicativo.",
+        contribution: "Implementei, junto com a equipe, o registro offline de canhotos para comprovar entregas. Trabalhei no armazenamento local e nos serviços que enviavam os registros ao backend quando a conexão voltava. Também fiz ajustes visuais, refatorei partes do app e implementei o fluxo de CI/CD para gerar APKs de teste e builds destinados à loja.",
+        technologies: [...mobileStack, "APIs REST"],
       },
     ],
   },

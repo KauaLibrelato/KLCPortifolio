@@ -49,9 +49,9 @@ export const projects: Record<string, Pick<PortfolioProject, "summary" | "contex
     contribution: "I build and maintain backend services for authentication, role-based access and password resets.",
   },
   nddmove: {
-    summary: "Route management and proof of delivery.",
+    summary: "Route management and proof of delivery, including offline capture.",
     context: "The app combines real-time trip tracking, route management and digital proof of delivery.",
-    contribution: "I implemented offline features so users could look up information and work without a connection. I also worked on REST API integration, app architecture and performance.",
+    contribution: "I worked with the team to implement offline capture of signed delivery receipts. I worked on local storage and the services that sent records to the backend once connectivity returned. I also refined the UI, refactored parts of the app and set up the CI/CD pipeline for test APKs and app store builds.",
   },
   "useall-app": {
     summary: "Team communication and collaboration.",
