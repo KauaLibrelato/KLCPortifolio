@@ -564,8 +564,10 @@
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
-.neighbors a:first-child { padding-right: 0.8rem; }
-.neighbors a:last-child { text-align: right; padding-left: 0.8rem; border-left: 1px solid #061d3b38; }
+.neighbors a[rel="prev"] { padding-right: 0.8rem; }
+.neighbors a[rel="next"] { text-align: right; padding-left: 0.8rem; }
+.neighbors a + a { border-left: 1px solid #061d3b38; }
+.neighbors a:only-child { grid-column: 1 / -1; padding-inline: 0; }
 .neighbors span {
   display: block;
   font: 500 clamp(0.85rem, 1.2vw, 1rem) var(--font-klc-mono), monospace;
@@ -626,8 +628,8 @@
   .errorCode .bit { animation: search 950ms ease-in-out; }
   .project .intro, .project .paper > div, .shareBox[open] { animation: enter 240ms ease-out; }
   .neighbors b { transition: transform 180ms; }
-  .neighbors a:first-child:hover b { transform: translateX(-4px); }
-  .neighbors a:last-child:hover b { transform: translateX(4px); }
+  .neighbors a[rel="prev"]:hover b { transform: translateX(-4px); }
+  .neighbors a[rel="next"]:hover b { transform: translateX(4px); }
   @supports (animation-timeline: scroll()) {
     .progress {
       position: fixed;

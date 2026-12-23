@@ -147,9 +147,9 @@ const professional: { company: string; technologies: string[]; source?: string; 
         context: "O Darwin reúne dados de diferentes sistemas de prontuário. O paciente pode consultar exames, receitas e vacinas no mesmo aplicativo.",
       },
       {
-        slug: "imbraforte-blindados", name: "Imbraforte Blindados", status: "published",
-        summary: "Controle de dispositivos de segurança.",
-        context: "O aplicativo permite monitorar e controlar cofres e fechaduras.",
+        slug: "polipet", name: "Polipet", status: "published",
+        summary: "Aplicativo que desenvolvi na Ada Software House com React Native, Expo e TypeScript.",
+        source: undefined,
       },
       {
         slug: "jugasa", name: "Jugasa", status: "published",
@@ -157,11 +157,15 @@ const professional: { company: string; technologies: string[]; source?: string; 
         context: "O cliente acompanha a manutenção do veículo, consulta peças e pode trocar pontos acumulados nas compras por peças e serviços.",
       },
       {
+        slug: "imbraforte-blindados", name: "Imbraforte Blindados", status: "published",
+        summary: "Controle de dispositivos de segurança.",
+        context: "O aplicativo permite monitorar e controlar cofres e fechaduras.",
+      },
+      {
         slug: "livros-escolares", name: "Livros Escolares", status: "published",
         summary: "Compra de materiais escolares e uniformes.",
         context: "Pais e responsáveis podem consultar o catálogo, comprar pelo aplicativo e acompanhar novidades e promoções.",
       },
-      { slug: "polipet", name: "Polipet", status: "listed" },
     ],
   },
 ];

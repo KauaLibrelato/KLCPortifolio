@@ -32,9 +32,10 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function ProjectPage({ params }: Props) {
   const project = await getProject(params);
-  const index = details.indexOf(project);
-  const previous = details[(index + details.length - 1) % details.length];
-  const next = details[(index + 1) % details.length];
+  const sequence = details.filter(item => Boolean(item.company) === Boolean(project.company));
+  const index = sequence.indexOf(project);
+  const previous = sequence[index + 1];
+  const next = sequence[index - 1];
   const sections = [
     ["Contexto", project.context],
     ["Contribuição", project.contribution],
@@ -86,16 +87,20 @@ export default async function ProjectPage({ params }: Props) {
                 ))}
               </section>
             )}
-            {details.length > 1 && (
+            {sequence.length > 1 && (
               <nav className={s.neighbors} aria-label="Navegar entre projetos">
-                <Link href={`/projetos/${previous.slug}/`} prefetch={false}>
-                  <span><b aria-hidden="true">←</b> Anterior</span>
-                  {previous.name}
-                </Link>
-                <Link href={`/projetos/${next.slug}/`} prefetch={false}>
-                  <span>Próximo <b aria-hidden="true">→</b></span>
-                  {next.name}
-                </Link>
+                {previous && (
+                  <Link rel="prev" href={`/projetos/${previous.slug}/`} prefetch={false}>
+                    <span><b aria-hidden="true">←</b> Anterior</span>
+                    {previous.name}
+                  </Link>
+                )}
+                {next && (
+                  <Link rel="next" href={`/projetos/${next.slug}/`} prefetch={false}>
+                    <span>Próximo <b aria-hidden="true">→</b></span>
+                    {next.name}
+                  </Link>
+                )}
               </nav>
             )}
             <Link className={s.return} href="/#projetos" prefetch={false}><Bit /> Todos os projetos <span aria-hidden="true">→</span></Link>
