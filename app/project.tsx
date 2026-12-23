@@ -3,6 +3,8 @@ import { projects } from "./english";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { details } from "./content";
+import Cover from "./cover";
+import OpenPhotos from "./open-photos";
 import Photos from "./photos";
 import { fullName, pageMetadata } from "./seo";
 import { Bit, Footer, Header } from "./shared";
@@ -49,14 +51,19 @@ export default async function ProjectPage({ params, en }: Props & { en: boolean 
       <main id="conteudo" className={s.project} tabIndex={-1} key={project.slug}>
         <div className={s.progress} aria-hidden="true" />
         <div className={s.wrap + " " + s.intro}>
-          <a className={s.projectBack} href={route.back(project.slug)}><span aria-hidden="true">←</span> {en ? "Projects" : "Projetos"}</a>
-          <p className={s.category}>
-            {project.company
-              ? <>{en ? "Professional project" : "Projeto profissional"} · <span>{project.company}</span></>
-              : (en ? "Personal project" : "Projeto pessoal")}
-          </p>
-          <h1>{project.name}</h1>
-          {project.summary && <p>{project.summary}</p>}
+          <div>
+            <a className={s.projectBack} href={route.back(project.slug)}><span aria-hidden="true">←</span> {en ? "Projects" : "Projetos"}</a>
+            <p className={s.category}>
+              {project.company
+                ? <>{en ? "Professional project" : "Projeto profissional"} · <span>{project.company}</span></>
+                : (en ? "Personal project" : "Projeto pessoal")}
+            </p>
+            <h1>{project.name}</h1>
+            {project.summary && <p>{project.summary}</p>}
+          </div>
+          {project.image && (
+            <OpenPhotos label={en ? `View ${project.name} photos` : `Ver fotos de ${project.name}`}><Cover project={project} phones={2} eager /></OpenPhotos>
+          )}
         </div>
         <div className={s.paper}>
           <div className={s.wrap}>

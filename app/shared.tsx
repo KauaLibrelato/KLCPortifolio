@@ -40,9 +40,10 @@ export const icons = {
   X: <path fillRule="evenodd" d="M1 2h6.8l5.6 7.5L20 2h2.3l-7.8 8.9L23 22h-6.8l-6.1-8.1L3 22H.7l8.3-9.5ZM4.5 3.7l12.6 16.6h2.4L6.9 3.7Z" />,
 };
 
-export function Footer({ en = false }: { en?: boolean }) {
+// Na home, o id "contato" fica no convite final, logo acima do rodapé.
+export function Footer({ en = false, home = false }: { en?: boolean; home?: boolean }) {
   return (
-    <footer id="contato" className={s.wrap + " " + s.contact}>
+    <footer id={home ? undefined : "contato"} className={s.wrap + " " + s.contact}>
       <div className={s.signature}><Logo en={en} /><Link href={paths(en).links} prefetch={false}>{profile.handle}</Link></div>
       <nav aria-label={en ? "Contact" : "Contato"}>
         {(Object.keys(contacts) as Array<keyof typeof contacts>).map(name => (

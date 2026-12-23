@@ -65,7 +65,7 @@ As páginas são exportadas como HTML estático, com um `index.html` por rota. O
 
 ## Idiomas e navegação
 
-O português fica em `/`, `/links/` e `/projetos/[slug]/`. O inglês fica em `/en/`, `/en/links/` e `/en/projects/[slug]/`. O seletor de idioma preserva o projeto. Na home, `#company-ada` abre a empresa e `#project-jugasa` posiciona o foco no projeto. O identificador da empresa deve ser estável.
+O português fica em `/`, `/links/` e `/projetos/[slug]/`. O inglês fica em `/en/`, `/en/links/` e `/en/projects/[slug]/`. O seletor de idioma preserva o projeto. Na home, `#project-jugasa` abre a categoria certa e posiciona o foco no projeto.
 
 Mantenha as traduções em `app/english.ts` alinhadas ao conteúdo de `app/content.ts`. As duas versões compartilham dados, links e ordem. A capa social em inglês fica em `public/klc-social-en.png`.
 
@@ -81,7 +81,7 @@ Em `app/content.ts`, edite o perfil, os contatos, a trajetória e as listas de p
 
 Rascunhos também fazem parte do código-fonte. Mantenha dados internos fora do repositório. As fontes de referência são o [LinkedIn](https://br.linkedin.com/in/kaua-librelato-da-costa) e o [GitHub](https://github.com/KauaLibrelato). Refaça o build local após editar os dados se estiver usando `npm start`.
 
-As fotos aparecem na linha “Fotos”, logo depois do contexto. O campo `image` define a primeira e a lista `gallery` acrescenta as demais. Cada item usa `src`, `alt`, `width`, `height` e, se necessário, `altEn`, `caption` ou `store`. O campo `site` mostra um link para o projeto no ar. A página mostra só o botão “Ver fotos”, que abre um carrossel flutuante sobre a página desfocada. As imagens carregam apenas quando ele é aberto. Use somente imagens reais autorizadas. A navegação separa projetos profissionais e pessoais. Em cada categoria, “Anterior” aponta para o item abaixo na lista e “Próximo” para o item acima. Nas extremidades, só aparece a direção disponível.
+As fotos aparecem na linha “Fotos”, logo depois do contexto. O campo `image` define a primeira e a lista `gallery` acrescenta as demais. Cada item usa `src`, `alt`, `width`, `height` e, se necessário, `altEn`, `caption` ou `store`. O campo `site` mostra um link para o projeto no ar. A página mostra uma capa e o botão “Ver fotos”. Os dois abrem um carrossel flutuante sobre a página desfocada. As imagens carregam apenas quando ele é aberto. Use somente imagens reais autorizadas. A navegação separa projetos profissionais e pessoais. Em cada categoria, “Anterior” aponta para o item abaixo na lista e “Próximo” para o item acima. Nas extremidades, só aparece a direção disponível.
 
 ## Estrutura
 
@@ -90,9 +90,12 @@ As fotos aparecem na linha “Fotos”, logo depois do contexto. O campo `image`
 - `public/_headers` define as regras de cache e os cabeçalhos de segurança dos arquivos estáticos no Workers.
 - `app/document.tsx` define o layout raiz e os metadados gerais.
 - `app/globals.css` declara variáveis visuais da KLC, fontes locais e estilos de base.
-- `app/home.tsx` monta a apresentação, os projetos por empresa, a experiência profissional e a formação acadêmica. Em `app/content.ts`, cada grupo profissional define as tecnologias comuns, que podem ser substituídas por projeto.
+- `app/home.tsx` monta a apresentação, a vitrine de projetos, a experiência profissional e a formação acadêmica. Em `app/content.ts`, cada grupo profissional define as tecnologias comuns, que podem ser substituídas por projeto.
 - `app/project.tsx` gera os detalhes e os metadados por projeto.
+- `app/cover.tsx` monta a capa dos projetos com `image` e `gallery`. O campo `tone` escolhe a cor de fundo do cartão na home.
+- `app/open-photos.tsx` faz a capa da página de projeto abrir o carrossel.
 - `app/photos.tsx` mostra o botão “Ver fotos” e o carrossel.
+- `app/closing.tsx` mostra o convite final da home.
 - `app/shared.tsx` reúne cabeçalho, Bit e rodapé. `app/navigation.tsx` controla o menu.
 - `app/page.module.css` define os layouts responsivos e os movimentos opcionais.
 - `public/brand/` contém os ativos de marca copiados para o site.

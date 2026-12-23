@@ -77,6 +77,7 @@ type Project = {
   contribution?: string;
   result?: string;
   technologies?: string[];
+  tone?: "marinho" | "laranja" | "nevoa" | "pessego";
   image?: ProjectImage;
   gallery?: ProjectImage[];
   site?: { url: string; label: string; labelEn: string };
@@ -85,7 +86,7 @@ type Project = {
 
 const personal: Project[] = [
   {
-    slug: "quebra-ou-escala", name: "Quebra ou Escala", status: "published",
+    slug: "quebra-ou-escala", name: "Quebra ou Escala", status: "published", tone: "laranja",
     image: { src: "/projetos/quebra-ou-escala-web-1.webp", alt: "Rodada do Quebra ou Escala com duas decisões e os indicadores da startup", altEn: "A Quebra ou Escala round with two decisions and the startup’s metrics", width: 1440, height: 875 },
     gallery: [
       { src: "/projetos/quebra-ou-escala-web-2.webp", alt: "Resultado de uma decisão, com o fechamento do mês da startup", altEn: "Outcome of a decision, with the startup’s monthly books", width: 1440, height: 875 },
@@ -99,7 +100,7 @@ const personal: Project[] = [
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vitest", "Playwright"],
   },
   {
-    slug: "ninho", name: "Ninho", status: "published",
+    slug: "ninho", name: "Ninho", status: "published", tone: "nevoa",
     image: { src: "/projetos/ninho-1.webp", alt: "Painel do Ninho com o andamento da lista, gastos e itens por categoria, com dados de exemplo", altEn: "Ninho dashboard with list progress, spending and items by category, using sample data", width: 1440, height: 875 },
     gallery: [
       { src: "/projetos/ninho-2.webp", alt: "Lista privada do Ninho com prioridade, situação e valor de cada item", altEn: "Private Ninho list with each item’s priority, status and price", width: 1440, height: 875 },
@@ -113,7 +114,7 @@ const personal: Project[] = [
     technologies: ["React", "TypeScript", "Next.js", "Vite", "Supabase"],
   },
   {
-    slug: "apera", name: "Apera", status: "published",
+    slug: "apera", name: "Apera", status: "published", tone: "pessego",
     image: { src: "/projetos/apera-1.webp", alt: "Página inicial do Apera, com cartões de preço e variação de ações", altEn: "Apera home page, with cards showing stock prices and changes", width: 1440, height: 875 },
     gallery: [
       { src: "/projetos/apera-2.webp", alt: "Tela de cadastro do Apera, com nome, e-mail, senha e confirmação de senha", altEn: "Apera sign-up screen, with name, email, password and password confirmation", width: 1440, height: 875 },
@@ -124,7 +125,7 @@ const personal: Project[] = [
     technologies: ["React", "TypeScript", "Vite", "Styled Components", "Java", "Spring Boot", "PostgreSQL"],
   },
   {
-    slug: "estuda-ai", name: "EstudaAi", status: "published",
+    slug: "estuda-ai", name: "EstudaAi", status: "published", tone: "marinho",
     image: { src: "/projetos/estuda-ai-1.webp", alt: "Quadro de estudos do EstudaAi com as colunas A fazer, Estudando, Revisar e Concluído, com dados de exemplo", altEn: "EstudaAi study board with to-do, studying, review and done columns, using sample data", width: 1440, height: 875 },
     gallery: [
       { src: "/projetos/estuda-ai-2.webp", alt: "Janela para criar um card de estudo com título, descrição, dia, tempo e status", altEn: "Dialog for creating a study card with title, description, day, time and status", width: 1440, height: 875 },
@@ -136,7 +137,7 @@ const personal: Project[] = [
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "AbacatePay"],
   },
   {
-    slug: "casa-fratoni", name: "Casa Fratoni", status: "published",
+    slug: "casa-fratoni", name: "Casa Fratoni", status: "published", tone: "marinho",
     image: { src: "/projetos/casa-fratoni-1.webp", alt: "Tela inicial da Casa Fratoni com pedidos e eventos em aberto, com dados fictícios", altEn: "Casa Fratoni overview with open orders and events, using fictional data", width: 1440, height: 875 },
     gallery: [
       { src: "/projetos/casa-fratoni-2.webp", alt: "Pedido da Casa Fratoni com total, custo, lucro e pagamento, com dados fictícios", altEn: "Casa Fratoni order with total, cost, profit and payment, using fictional data", width: 1440, height: 875 },
@@ -149,7 +150,7 @@ const personal: Project[] = [
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase"],
   },
   {
-    slug: "boteco-do-centro", name: "Boteco do Centro", status: "published",
+    slug: "boteco-do-centro", name: "Boteco do Centro", status: "published", tone: "nevoa",
     image: { src: "/projetos/boteco-do-centro-1.webp", alt: "Fechamentos de caixa do Boteco do Centro por dia e forma de pagamento, com dados fictícios", altEn: "Boteco do Centro daily cash closings by payment method, using fictional data", width: 1440, height: 875 },
     gallery: [
       { src: "/projetos/boteco-do-centro-2.webp", alt: "Formulário de fechamento de caixa com o total calculado, com dados fictícios", altEn: "Cash closing form with the calculated total, using fictional data", width: 1440, height: 875 },
@@ -177,7 +178,7 @@ const professional: { id: string; company: string; technologies: string[]; items
     technologies: ["Kotlin", "Java", "PHP", "PostgreSQL", "MongoDB"],
     items: [
       {
-        slug: "picpay-empresas", name: "PicPay Empresas", status: "published",
+        slug: "picpay-empresas", name: "PicPay Empresas", status: "published", tone: "marinho",
         image: { src: "/projetos/picpay-empresas.webp", alt: "Captura oficial do aplicativo", width: 506, height: 900, store: "Google Play" },
         gallery: playShots("picpay-empresas", 3, 506, 900),
         stores: {
@@ -196,7 +197,7 @@ const professional: { id: string; company: string; technologies: string[]; items
     technologies: mobileStack,
     items: [
       {
-        slug: "nddmove", name: "NDDMove", status: "published",
+        slug: "nddmove", name: "NDDMove", status: "published", tone: "nevoa",
         image: { src: "/projetos/nddmove.webp", alt: "Captura oficial do aplicativo", width: 506, height: 900, store: "Google Play" },
         gallery: playShots("nddmove", 3, 360, 640),
         stores: {
@@ -215,7 +216,7 @@ const professional: { id: string; company: string; technologies: string[]; items
     technologies: ["React Native", "JavaScript"],
     items: [
       {
-        slug: "useall-app", name: "Useall App 3.0", status: "published",
+        slug: "useall-app", name: "Useall App 3.0", status: "published", tone: "pessego",
         image: { src: "/projetos/useall-app.webp", alt: "Captura oficial do aplicativo", width: 506, height: 900, store: "Google Play" },
         gallery: playShots("useall-app", 2, 506, 900),
         stores: {
@@ -228,7 +229,7 @@ const professional: { id: string; company: string; technologies: string[]; items
         contribution: "Adaptei o aplicativo interno para operação online, removendo o suporte ao modo offline. Atuei na comunicação do chat, na correção de falhas e na atualização de versões, incluindo a publicação de novas versões nas lojas.",
       },
       {
-        slug: "izy-vistoriador", name: "iZY Vistoriador", status: "published",
+        slug: "izy-vistoriador", name: "iZY Vistoriador", status: "published", tone: "nevoa",
         image: { src: "/projetos/izy-vistoriador.webp", alt: "Captura oficial do aplicativo", width: 415, height: 900, store: "Google Play" },
         gallery: playShots("izy-vistoriador", 2, 415, 900),
         stores: {
@@ -246,7 +247,7 @@ const professional: { id: string; company: string; technologies: string[]; items
     technologies: mobileStack,
     items: [
       {
-        slug: "livros-escolares", name: "Livros Escolares", status: "published",
+        slug: "livros-escolares", name: "Livros Escolares", status: "published", tone: "marinho",
         image: { src: "/projetos/livros-escolares.webp", alt: "Captura oficial do aplicativo", width: 506, height: 900, store: "Google Play" },
         gallery: playShots("livros-escolares", 3, 506, 900),
         stores: {
@@ -259,7 +260,7 @@ const professional: { id: string; company: string; technologies: string[]; items
         technologies: [...mobileStack, "GraphQL", "Tray"],
       },
       {
-        slug: "imbraforte-blindados", name: "Imbraforte Blindados", status: "published",
+        slug: "imbraforte-blindados", name: "Imbraforte Blindados", status: "published", tone: "laranja",
         image: { src: "/projetos/imbraforte-blindados.webp", alt: "Captura oficial do aplicativo", width: 415, height: 900, store: "Google Play" },
         gallery: playShots("imbraforte-blindados", 2, 416, 900),
         stores: {
@@ -271,7 +272,7 @@ const professional: { id: string; company: string; technologies: string[]; items
         contribution: "Iniciei o desenvolvimento do aplicativo mobile e atuei nas interfaces e na integração com o backend. Trabalhei no controle de cofres e fechaduras, na conexão via Bluetooth, na configuração dos dispositivos e na gestão de acessos e convidados.",
       },
       {
-        slug: "jugasa", name: "Jugasa", status: "published",
+        slug: "jugasa", name: "Jugasa", status: "published", tone: "pessego",
         image: { src: "/projetos/jugasa.webp", alt: "Captura oficial do aplicativo", width: 414, height: 736, store: "Google Play" },
         gallery: playShots("jugasa", 2, 414, 736),
         stores: {
@@ -282,7 +283,7 @@ const professional: { id: string; company: string; technologies: string[]; items
         contribution: "Iniciei o desenvolvimento do aplicativo mobile, com atuação nas interfaces e na integração com o backend, incluindo a área de verificação dos veículos do cliente.",
       },
       {
-        slug: "polipet", name: "Polipet", status: "published",
+        slug: "polipet", name: "Polipet", status: "published", tone: "marinho",
         image: { src: "/projetos/polipet.webp", alt: "Captura oficial do aplicativo", width: 506, height: 900, store: "Google Play" },
         gallery: playShots("polipet", 3, 506, 900),
         stores: {
@@ -295,7 +296,7 @@ const professional: { id: string; company: string; technologies: string[]; items
         technologies: [...mobileStack, "GraphQL"],
       },
       {
-        slug: "darwin-saude", name: "Darwin Saúde", status: "published",
+        slug: "darwin-saude", name: "Darwin Saúde", status: "published", tone: "nevoa",
         image: { src: "/projetos/darwin-saude.webp", alt: "Captura oficial do aplicativo", width: 506, height: 900, store: "Google Play" },
         gallery: playShots("darwin-saude", 2, 506, 900),
         stores: {

@@ -3,6 +3,8 @@ import { paths } from "./paths";
 import Portrait from "./portrait";
 import Link from "next/link";
 import { companies, education, experience, personalProjects, profile, type PortfolioProject } from "./content";
+import Closing from "./closing";
+import Cover from "./cover";
 import { Bit, Footer, Header } from "./shared";
 import { fullName, pageMetadata, person } from "./seo";
 import s from "./page.module.css";
@@ -16,18 +18,17 @@ export function homeMetadata(en: boolean) {
   );
 }
 
-function ProjectList({ items, en }: { en: boolean; items: PortfolioProject[] }) {
-  if (!items.length) return null;
+function ProjectGrid({ items, en }: { en: boolean; items: PortfolioProject[] }) {
   return (
-    <ul className={s.list}>
-      {items.map(project => (
-        <li id={"project-" + project.slug} key={project.slug}>
-          {project.status === "published" ? (
-            <Link href={paths(en).project(project.slug)} prefetch={false}>
-              <span>{project.name}{project.summary && <small>{en ? projects[project.slug]?.summary : project.summary}</small>}</span>
-              <span aria-hidden="true">→</span>
-            </Link>
-          ) : <div>{project.name}</div>}
+    <ul className={s.grid}>
+      {items.map((project, index) => (
+        <li id={"project-" + project.slug} key={project.slug} className={s.card}>
+          <Link href={paths(en).project(project.slug)} prefetch={false}>
+            <Cover project={project} phones={index ? 2 : 3} />
+            <h3>{project.name}</h3>
+            {project.summary && <p>{en ? projects[project.slug]?.summary : project.summary}</p>}
+            {project.company && <span className={s.cardCompany}>{project.company}</span>}
+          </Link>
         </li>
       ))}
     </ul>
@@ -61,9 +62,9 @@ export default function Home({ en }: { en: boolean }) {
         </div>
         <section id="projetos" className={s.paper}>
           <div className={s.wrap}>
-            <h2>{personalProjects.length ? (en ? "Projects" : "Projetos") : (en ? "Professional projects" : "Projetos profissionais")}</h2>
-            <div className={s.collections}>
-              {personalProjects.length > 0 && <div className={s.filters} role="group" aria-label={en ? "Project category" : "Categoria de projetos"}>
+            <div className={s.showcase}>
+              <h2>{en ? "Projects" : "Projetos"}</h2>
+              <div className={s.filters} role="group" aria-label={en ? "Project category" : "Categoria de projetos"}>
                 <label>
                   <input type="radio" name="categoria" value="profissionais" defaultChecked />
                   {en ? "Professional" : "Profissionais"}
@@ -72,54 +73,37 @@ export default function Home({ en }: { en: boolean }) {
                   <input type="radio" name="categoria" value="pessoais" />
                   {en ? "Personal" : "Pessoais"}
                 </label>
-              </div>}
-              <div className={s.professional}>
-                {companies.map(({ id, company, projects }, index) => (
-                  <details className={s.company} id={"company-" + id} key={company} open={index === 0}>
-                    <summary>
-                      <h3>{company}</h3>
-                      <span>{projects.length} {en ? "project" : "projeto"}{projects.length !== 1 && "s"}</span>
-                    </summary>
-                    <ProjectList en={en} items={projects} />
-                  </details>
-                ))}
               </div>
-              <div className={s.personal}>
-                <ProjectList en={en} items={personalProjects} />
+              <div className={s.professional} data-category="profissionais">
+                <ProjectGrid en={en} items={companies.flatMap(group => group.projects)} />
+              </div>
+              <div className={s.personal} data-category="pessoais">
+                <ProjectGrid en={en} items={personalProjects} />
               </div>
             </div>
           </div>
         </section>
         <section id="trajetoria" className={s.resume}>
-          <div className={s.wrap + " " + s.history}>
+          <div className={s.wrap}>
             <h2>{en ? "Work experience" : "Experiência profissional"}</h2>
-            <ol>
-              {work.map(({ company, roles, description }, index) => (
+            <ol className={s.steps}>
+              {work.map(({ company, roles, description }) => (
                 <li key={company}>
-                  <details className={s.job} open={index === 0}>
-                    <summary>
-                      <h3>{company}</h3>
-                      <span className={s.positions}>
-                        {roles.map(role => (
-                          <span className={s.position} key={role.title}
-                            data-current={"current" in role && role.current ? true : undefined}>
-                            <strong>{role.title}</strong>
-                            <span>{role.period}</span>
-                          </span>
-                        ))}
-                      </span>
-                    </summary>
-                    <div className={s.companySummary}>
-                      <p>{description}</p>
-                    </div>
-                  </details>
+                  <h3>{company}</h3>
+                  {roles.map(role => (
+                    <p className={s.position} key={role.title}>
+                      <strong>{role.title}</strong>
+                      <span>{role.period}</span>
+                    </p>
+                  ))}
+                  <p>{description}</p>
                 </li>
               ))}
             </ol>
           </div>
         </section>
         <section id="formacao" className={s.paper}>
-          <div className={s.wrap}>
+          <div className={s.wrap + " " + s.education}>
             <h2>{en ? "Education" : "Formação acadêmica"}</h2>
             <ol className={s.studies}>
               {studies.map(({ institution, course, period, status }) => (
@@ -137,8 +121,9 @@ export default function Home({ en }: { en: boolean }) {
             </ol>
           </div>
         </section>
+        <Closing en={en} />
       </main>
-      <Footer en={en} />
+      <Footer en={en} home />
     </>
   );
 }

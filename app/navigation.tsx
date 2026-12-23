@@ -43,17 +43,15 @@ export default function Navigation({ en, slug }: { en: boolean; slug?: string })
   useEffect(() => {
     let frame = 0;
     function reveal() {
-      if (detail || !/^#(project|company)-/.test(location.hash)) return;
+      if (detail || !location.hash.startsWith("#project-")) return;
       const target = document.getElementById(location.hash.slice(1));
       if (!target) return;
-      const company = target.closest("details");
-      const category = company ? "profissionais" : "pessoais";
+      const category = target.closest<HTMLElement>("[data-category]")?.dataset.category;
       const radio = document.querySelector<HTMLInputElement>(`input[value="${category}"]`);
       if (radio) radio.checked = true;
-      if (company) company.open = true;
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        const link = target.querySelector<HTMLElement>("a, summary");
+        const link = target.querySelector<HTMLElement>("a");
         link?.focus({ preventScroll: true });
         target.scrollIntoView({ block: "center", behavior: "instant" });
       });
