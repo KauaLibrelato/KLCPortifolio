@@ -43,6 +43,11 @@ export const courses: Record<string, { course: string; period: string; status: s
 };
 
 export const projects: Record<string, Pick<PortfolioProject, "summary" | "context" | "contribution" | "result">> = {
+  ninho: {
+    summary: "A shopping and gift list for the home.",
+    context: "Ninho (“Nest”) keeps track of what a home still needs, what has been bought and the gifts received. The people who live there follow items, spending and installments in a private dashboard. Friends and family get a link to the public list and can choose what to give.",
+    contribution: "I designed and built Ninho, from the dashboard to the database. The public list only shows the items its owners choose to publish, without prices or contact details, and each person in the home has their own access level. Finances and the list work together: recording a purchase marks the item as bought, and canceling the last purchase moves it back to pending.",
+  },
   "quebra-ou-escala": {
     summary: "A game about running a startup.",
     context: "Quebra ou Escala (“Break or Scale”) is a browser game in which you found a startup and make one decision per round. Each choice affects cash, revenue and the team. A run can end in bankruptcy, an acquisition, a sustainable business or another of its 17 endings.",

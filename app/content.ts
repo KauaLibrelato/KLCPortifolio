@@ -98,10 +98,23 @@ const personal: Project[] = [
     contribution: "Criei e desenvolvi o jogo. Separei as regras da interface para que cada partida possa ser testada e reproduzida: o mesmo cenário, com as mesmas escolhas, leva sempre ao mesmo final. Para ajustar o equilíbrio, simulei 10 mil partidas automáticas.",
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vitest", "Playwright"],
   },
+  {
+    slug: "ninho", name: "Ninho", status: "published",
+    image: { src: "/projetos/ninho-1.webp", alt: "Painel do Ninho com o andamento da lista, gastos e itens por categoria, com dados de exemplo", altEn: "Ninho dashboard with list progress, spending and items by category, using sample data", width: 1440, height: 875 },
+    gallery: [
+      { src: "/projetos/ninho-2.webp", alt: "Lista privada do Ninho com prioridade, situação e valor de cada item", altEn: "Private Ninho list with each item’s priority, status and price", width: 1440, height: 875 },
+      { src: "/projetos/ninho-3.webp", alt: "Lista pública do Ninho para quem quer presentear, sem preços", altEn: "Public Ninho list for people who want to give a gift, without prices", width: 1440, height: 875 },
+      { src: "/projetos/ninho-4.webp", alt: "Financeiro do Ninho com o resumo do mês e as próximas parcelas", altEn: "Ninho finances with the monthly summary and upcoming installments", width: 1440, height: 875 },
+    ],
+    site: { url: "https://ninho-nu.vercel.app/", label: "Abrir o Ninho", labelEn: "Open Ninho (in Portuguese)" },
+    summary: "Lista de compras e presentes para a casa.",
+    context: "O Ninho organiza o que falta em uma casa, o que já foi comprado e os presentes recebidos. Quem mora nela acompanha itens, gastos e parcelas em um painel privado. Amigos e familiares recebem um link com a lista pública e podem escolher o que presentear.",
+    contribution: "Criei e desenvolvi o Ninho, do painel ao banco de dados. A lista pública mostra só os itens que os donos escolhem publicar, sem preços nem contatos, e cada pessoa da casa tem seu nível de acesso. O financeiro conversa com a lista: registrar uma compra marca o item como comprado, e cancelar a última compra devolve o item para os pendentes.",
+    technologies: ["React", "TypeScript", "Next.js", "Vite", "Supabase"],
+  },
   { slug: "casa-fratoni", name: "Casa Fratoni", status: "draft" },
   { slug: "boteco-do-centro", name: "Boteco do Centro", status: "draft" },
   { slug: "estuda-ai", name: "EstudaAi", status: "draft" },
-  { slug: "ninho", name: "Ninho", status: "draft" },
 ];
 
 // Capturas extras em public/projetos/, numeradas a partir de 2: slug-2.webp, slug-3.webp…
