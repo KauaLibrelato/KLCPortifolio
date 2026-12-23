@@ -9,10 +9,10 @@ Portfólio de Kauã Librelato. O Next.js gera a home e os detalhes dos projetos 
 
 ## Rodar localmente
 
-Na pasta `Site KLC/`, execute:
+Na raiz do repositório, execute
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -26,7 +26,23 @@ npm run typecheck
 npm run build
 ```
 
-`npm start` inicia localmente a versão compilada por `npm run build`.
+`npm start` serve a pasta `out/` em http://127.0.0.1:4173 após o build. Essa prévia local usa Python 3. O desenvolvimento e o deploy precisam apenas de Node e npm.
+
+## Cloudflare Pages
+
+Conecte o repositório pelo GitHub e selecione o preset **Next.js (Static HTML Export)**.
+
+| Campo | Valor |
+| --- | --- |
+| Branch de produção | `main` |
+| Diretório raiz | Deixar em branco |
+| Comando de build | `npm run build` |
+| Diretório de saída | `out` |
+| Variáveis de ambiente | Nenhuma |
+
+O arquivo `.nvmrc` seleciona o Node 24. A Cloudflare gera a pasta `out/` a cada build. Essa pasta fica fora do Git. Com os deploys automáticos ativados, cada push na branch de produção atualiza o site.
+
+As páginas são exportadas como HTML estático, com um `index.html` por rota. O site não usa o serviço de otimização de imagens do Next.js. Para novas capas, exporte imagens otimizadas antes de adicioná-las a `public/`, preferencialmente em WebP.
 
 ## Editar o conteúdo
 

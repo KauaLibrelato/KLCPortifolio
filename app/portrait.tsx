@@ -14,8 +14,7 @@ export default function Portrait() {
         currentTarget.style.setProperty("--look", `translate(${x * 18}px, ${y * 14}px) rotate(${x * 5}deg)`);
       }}
       onPointerLeave={({ currentTarget }) => currentTarget.style.removeProperty("--look")}>
-      <Image src="/brand/character/cabeca-transparente.png" width={1254} height={1254}
-        sizes="(max-width: 700px) 78vw, (max-width: 1440px) 40vw, 560px"
+      <Image src="/brand/character/cabeca-transparente.webp" width={1254} height={1254}
         alt="" preload />
     </div>
   );

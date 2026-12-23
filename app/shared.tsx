@@ -25,8 +25,8 @@ export function Header({ detail = false }: { detail?: boolean }) {
 }
 
 export function Bit() {
-  return <Image className={s.bit} src="/brand/Bit-Flutuante.png"
-    alt="" width={484} height={296} sizes="(max-width: 700px) 88px, 168px" />;
+  return <Image className={s.bit} src="/brand/Bit-Flutuante.webp"
+    alt="" width={484} height={296} />;
 }
 
 const icons = {
