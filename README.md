@@ -2,9 +2,9 @@
 
 Portfólio de engenharia de software com meus projetos, experiência profissional e formação acadêmica.
 
-[![Acessar portfólio](https://img.shields.io/badge/KLC-Acessar%20portf%C3%B3lio-FF821F?style=for-the-badge&labelColor=061D3B)](https://klc-dev.klcdevv.workers.dev/)
+[![Acessar portfólio](https://img.shields.io/badge/KLC-Acessar%20portf%C3%B3lio-FF821F?style=for-the-badge&labelColor=061D3B)](https://klcdev.com.br/)
 
-[Projetos](https://klc-dev.klcdevv.workers.dev/#projetos) · [Experiência](https://klc-dev.klcdevv.workers.dev/#trajetoria) · [Formação](https://klc-dev.klcdevv.workers.dev/#formacao) · [Contato](https://klc-dev.klcdevv.workers.dev/#contato)
+[Projetos](https://klcdev.com.br/#projetos) · [Experiência](https://klcdev.com.br/#trajetoria) · [Formação](https://klcdev.com.br/#formacao) · [Contato](https://klcdev.com.br/#contato)
 
 ## Como o site funciona
 

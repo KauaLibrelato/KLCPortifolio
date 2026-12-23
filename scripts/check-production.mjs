@@ -1,4 +1,4 @@
-const origin = new URL(process.argv[2] ?? "https://klc-dev.klcdevv.workers.dev/");
+const origin = new URL(process.argv[2] ?? "https://klcdev.com.br/");
 const failures = [];
 const assets = new Set();
 const external = new Set();

@@ -56,7 +56,7 @@ jobs:
               links) route="/links/" ;;
               project) route="/projetos/picpay-empresas/" ;;
             esac
-            npx --yes lighthouse@13.9.1 "https://klc-dev.klcdevv.workers.dev$route" \
+            npx --yes lighthouse@13.9.1 "https://klcdev.com.br$route" \
               --chrome-flags="--headless --no-sandbox" \
               --only-categories=performance,accessibility,best-practices,seo \
               --output=json --output-path="reports/$page.json" --quiet

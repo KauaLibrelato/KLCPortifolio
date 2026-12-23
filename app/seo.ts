@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { contacts, profile } from "./content";
 
-export const siteUrl = "https://klc-dev.klcdevv.workers.dev/";
+export const siteUrl = "https://klcdev.com.br/";
 export const fullName = `${profile.first} ${profile.last}`;
 export const person = {
   "@context": "https://schema.org",
