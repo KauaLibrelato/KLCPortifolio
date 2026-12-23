@@ -23,6 +23,7 @@ export default function Document({ children, en = false }: { children: React.Rea
         {process.env.NODE_ENV === "production" && (
           <Script
             type="module"
+            crossOrigin="anonymous"
             src="https://static.cloudflareinsights.com/beacon.min.js"
             data-cf-beacon={JSON.stringify({ token: "1138f0bf8eec4f0ab85a4ca6ca63d67e" })}
             strategy="afterInteractive"

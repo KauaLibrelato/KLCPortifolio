@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { globSync, readFileSync } from "node:fs";
 
 const read = path => readFileSync("out/" + path, "utf8");
 const html = path => read(path + "index.html");
@@ -32,6 +33,25 @@ test("Sitemap, idiomas, links internos e imagens", () => {
     }
     for (const [, src] of page.matchAll(/<img [^>]*?src="(\/[^"]+)"/g)) {
       assert.ok(read(src).length, src);
+    }
+    for (const [, set] of page.matchAll(/<(?:img|source) [^>]*?srcSet="([^"]+)"/gi)) {
+      for (const item of set.split(", ")) assert.ok(read(item.split(" ")[0]).length, item);
+    }
+  }
+});
+
+test("Política de segurança libera só os scripts de cada página", () => {
+  const files = globSync("out/**/*.html");
+  assert.ok(files.length > sitemap.length);
+  for (const file of files) {
+    const page = readFileSync(file, "utf8");
+    const policies = [...page.matchAll(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/g)];
+    assert.equal(policies.length, 1, file);
+    const scripts = policies[0][1].match(/script-src ([^;]+)/)[1];
+    assert.doesNotMatch(scripts, /unsafe/);
+    for (const [, attributes, code] of page.matchAll(/<script(?![^>]*\ssrc=)([^>]*)>([\s\S]*?)<\/script>/g)) {
+      if (attributes.includes("application/ld+json")) continue;
+      assert.ok(scripts.includes(createHash("sha256").update(code).digest("base64")), file);
     }
   }
 });

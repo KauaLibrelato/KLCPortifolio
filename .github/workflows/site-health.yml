@@ -25,6 +25,19 @@ jobs:
           node-version-file: .nvmrc
       - run: node scripts/check-production.mjs
 
+  packages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - name: Check packages for known vulnerabilities
+        run: npm audit --audit-level=high
+
   lighthouse:
     runs-on: ubuntu-latest
     timeout-minutes: 15

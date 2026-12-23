@@ -41,6 +41,7 @@ npm run build
 - `develop` concentra alterações em desenvolvimento. Use pull requests para revisar e integrar à `main`, que continua como branch de produção.
 - O workflow **Quality checks** roda nos pushes para essas branches e nos pull requests. Instala as dependências com `npm ci`, executa o build com lint e testes, verifica TypeScript e salva a pasta `out/` como artefato por sete dias.
 - O workflow **Site health** roda às segundas-feiras, às 11h23 UTC, e pode ser executado manualmente na aba Actions. Confere o sitemap, URLs, âncoras, arquivos, metadados básicos e erros 404. Links externos que bloqueiam requisições automatizadas aparecem para revisão manual.
+- O mesmo workflow roda `npm audit` e falha se algum pacote tiver vulnerabilidade alta ou crítica conhecida.
 - O mesmo workflow realiza auditorias Lighthouse em perfil mobile na home, na versão em inglês, na página de links e em PicPay Empresas. As pontuações aparecem no resumo da execução e os relatórios JSON ficam disponíveis por 30 dias.
 - O comando `node scripts/check-production.mjs` executa as verificações de produção localmente.
 - A pasta estática do artefato pode ser extraída e servida localmente com `python3 -m http.server 4173 --bind 127.0.0.1 --directory out`. A Cloudflare está configurada para publicar a branch `develop` em [preview](https://develop-klc-dev.klcdevv.workers.dev/). O bloco `previews` do `wrangler.jsonc` habilita o comando `npx wrangler preview`.
@@ -61,7 +62,7 @@ O projeto `klc-dev` usa Workers com arquivos estáticos. O `wrangler.jsonc` apon
 
 O arquivo `.nvmrc` seleciona o Node 24. A Cloudflare gera a pasta `out/` a cada build. Essa pasta fica fora do Git. Com os deploys automáticos ativados, cada push na branch de produção atualiza o site.
 
-As páginas são exportadas como HTML estático, com um `index.html` por rota. O site não usa o serviço de otimização de imagens do Next.js. Para novas capas, exporte imagens otimizadas antes de adicioná-las a `public/`, preferencialmente em WebP.
+As páginas são exportadas como HTML estático, com um `index.html` por rota. O site não usa o serviço de otimização de imagens do Next.js. Para novas capas, exporte imagens otimizadas antes de adicioná-las a `public/`, preferencialmente em WebP. Cada foto usada em capa precisa de uma versão menor com o final `-menor.webp`: 720 px de largura nas telas web e 400 px nos celulares. Fotos que já são menores que isso dispensam a cópia. O teste falha se faltar alguma.
 
 ## Idiomas e navegação
 
@@ -69,7 +70,7 @@ O português fica em `/`, `/links/` e `/projetos/[slug]/`. O inglês fica em `/e
 
 Mantenha as traduções em `app/english.ts` alinhadas ao conteúdo de `app/content.ts`. As duas versões compartilham dados, links e ordem. A capa social em inglês fica em `public/klc-social-en.png`.
 
-O Next.js usa dois layouts raiz e o recurso experimental `globalNotFound` para a 404 padrão. O pós-build copia a página de erro em inglês para `out/en/404.html` e executa `npm test`. Os testes verificam os links internos, o sitemap, os idiomas, a sequência de projetos e as páginas de erro. Ao mudar a sequência profissional, revise a lista esperada em `tests/portfolio.test.mjs`.
+O Next.js usa dois layouts raiz e o recurso experimental `globalNotFound` para a 404 padrão. O pós-build roda `scripts/finish-build.mjs`, que copia a página de erro em inglês para `out/en/404.html` e grava em cada página a política de segurança com os scripts permitidos. Depois executa `npm test`. Para usar um serviço externo novo, libere o endereço nesse arquivo. Os testes verificam os links internos, o sitemap, os idiomas, a sequência de projetos e as páginas de erro. Ao mudar a sequência profissional, revise a lista esperada em `tests/portfolio.test.mjs`.
 
 ## Editar o conteúdo
 
@@ -87,6 +88,7 @@ As fotos aparecem na linha “Fotos”, logo depois do contexto. O campo `image`
 
 - `app/seo.ts` centraliza o endereço de produção, as prévias de compartilhamento e os dados públicos do perfil. Atualize `siteUrl` ao trocar de domínio. A capa de 1200 × 630 está em `public/klc-social.png`.
 - `app/sitemap.ts` inclui as homes, páginas de links e projetos publicados nos dois idiomas. `app/robots.ts` aponta para esse mapa.
+- `scripts/finish-build.mjs` grava a política de segurança de cada página depois do build.
 - `public/_headers` define as regras de cache e os cabeçalhos de segurança dos arquivos estáticos no Workers.
 - `app/document.tsx` define o layout raiz e os metadados gerais.
 - `app/globals.css` declara variáveis visuais da KLC, fontes locais e estilos de base.
