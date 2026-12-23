@@ -51,7 +51,7 @@ export const projects: Record<string, Pick<PortfolioProject, "summary" | "contex
   nddmove: {
     summary: "Route management and proof of delivery, including offline capture.",
     context: "The app combines real-time trip tracking, route management and digital proof of delivery.",
-    contribution: "I worked with the team to implement offline capture of signed delivery receipts. I worked on local storage and the services that sent records to the backend once connectivity returned. I also refined the UI, refactored parts of the app and set up the CI/CD pipeline for test APKs and app store builds.",
+    contribution: "I worked with the team to implement offline capture of signed delivery receipts. I worked on local storage with Expo SQLite and the services that sent records to the backend once connectivity returned. I also refined the UI, refactored parts of the app and set up the CI/CD pipeline for test APKs and app store builds.",
   },
   "useall-app": {
     summary: "Team communication and collaboration.",
