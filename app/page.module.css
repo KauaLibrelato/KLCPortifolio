@@ -131,7 +131,12 @@
   translate: 0 -45%;
   filter: drop-shadow(0 22px 18px #02102559);
 }
-.bit { width: clamp(5.5rem, 12vw, 10.5rem); height: auto; }
+.bit {
+  width: clamp(5.5rem, 12vw, 10.5rem);
+  height: auto;
+  --bit-lift: -5px;
+  transform-origin: center;
+}
 .hero > .bit { position: absolute; right: 0; bottom: 0; translate: 0 25%; z-index: 1; }
 .paper {
   color: var(--klc-marinho);
@@ -366,7 +371,7 @@
 .rows dd { font-size: clamp(1.125rem, 1.65vw, 1.5rem); line-height: 1.55; }
 .rows a { color: var(--klc-cobre); text-decoration: underline; text-underline-offset: 0.2em; }
 .return { justify-content: flex-start; gap: 0.85em; padding-top: 3rem; border-top: 1px solid #061d3b38; font-size: clamp(1.1rem, 3vw, 2.7rem); font-weight: 600; letter-spacing: -0.03em; }
-.return .bit { width: 3.6em; }
+.return .bit { width: 3.6em; --bit-lift: -3px; }
 
 @keyframes arrive {
   from { opacity: 0; transform: translateY(12px); }
@@ -378,6 +383,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .bit {
+    animation: bitFloat 4.4s ease-in-out;
+    transition: scale 260ms ease-out, rotate 260ms ease-out;
+  }
+  .return .bit { animation: none; }
+  .return:is(:hover, :focus-visible) .bit { scale: 1.05; rotate: -2deg; }
   .backTop { transition: opacity 180ms, transform 220ms, visibility 180ms; }
   .backTop[data-visible="false"] { transform: translateY(10px); }
   .backTop:hover { transform: translateY(-3px); }
@@ -421,17 +432,16 @@
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .portrait img { transition: transform 260ms ease-out; transform: var(--look, none); }
-  .hero > .bit { animation: float 1.8s 900ms ease-in-out 2; }
   .hero:has(.cta:hover, .cta:focus-visible) .portrait img { transform: translate(-6px, 3px) rotate(-1deg); }
-  .hero > .bit:hover, .return:is(:hover, :focus-visible) .bit, .hero:has(.cta:active) .bit {
-    animation: float 850ms ease-in-out;
-  }
+  .bit:hover, .hero:has(.cta:hover) > .bit { scale: 1.06; rotate: -2deg; }
   .list a span:last-child { transition: transform 180ms; }
   .list a:hover span:last-child { transform: translateX(4px); }
 }
 
-@keyframes float {
-  50% { transform: translateY(-7px) rotate(3deg); }
+@keyframes bitFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0); }
+  42% { transform: translate3d(0, var(--bit-lift), 0) rotate(-2deg); }
+  76% { transform: translate3d(1px, 1px, 0) rotate(0.5deg); }
 }
 
 @media (max-width: 700px) {
@@ -607,16 +617,12 @@
   border: 1px solid #afc4db77;
   box-shadow: 0 0 0 0.06em #afc4db16;
 }
-.errorCode .bit { width: 0.86em; }
+.errorCode .bit { width: 0.86em; --bit-lift: -4px; }
 .missing h1 { font-size: clamp(2rem, 4vw, 3.75rem); text-wrap: balance; }
 .missing p { margin: 1rem 0 2rem; font-size: 1.1rem; color: var(--klc-nevoa); text-wrap: balance; }
 .missing > div:last-child { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1.5rem; }
 .missing .cta { margin: 0; font-size: 1.05rem; }
 
-@keyframes search {
-  0% { transform: translate(-34%, -12%) rotate(-12deg); }
-  55% { transform: translate(12%, 5%) rotate(6deg); }
-}
 @keyframes read {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
@@ -625,7 +631,6 @@
   from { opacity: 0.85; transform: translateY(7px); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .errorCode .bit { animation: search 950ms ease-in-out; }
   .project .intro, .project .paper > div, .shareBox[open] { animation: enter 240ms ease-out; }
   .neighbors b { transition: transform 180ms; }
   .neighbors a[rel="prev"]:hover b { transform: translateX(-4px); }

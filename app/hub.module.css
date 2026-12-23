@@ -23,7 +23,7 @@
   transform: rotate(-25deg);
 }
 .avatar img:first-child { display: block; position: relative; width: 100%; height: auto; }
-.avatar img:last-child { position: absolute; width: 35%; right: -7%; bottom: 8%; }
+.avatar img:last-child { position: absolute; width: 35%; right: -7%; bottom: 8%; --bit-lift: -3px; }
 .hub h1 { font-size: clamp(1.9rem, 9vw, 2.7rem); }
 .hub h1::after {
   content: "";
@@ -58,6 +58,4 @@
 @media (prefers-reduced-motion: no-preference) {
   .hub nav a { transition: border-color 160ms, transform 180ms; }
   .hub nav a:hover { transform: translateY(-2px); }
-  .avatar img:last-child { animation: land 650ms ease-out; }
 }
-@keyframes land { from { transform: translate(12px,-10px) rotate(10deg); } }
